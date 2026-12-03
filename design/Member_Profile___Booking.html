@@ -1,0 +1,415 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rahul Sharma — Member Profile &amp; Booking — TimeBank</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e3820cbb4e982179===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1B5E3A',
+        'on-success': '#FFFFFF',
+        'success-container': '#EAF3E9',
+        'on-success-container': '#00391E',
+        'warning': '#8D4F00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEEE1',
+        'on-warning-container': '#4B2800',
+        'light-primary': '#004526',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B5E3A',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#8D4F00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEEE1',
+        'light-on-secondary-container': '#4B2800',
+        'light-tertiary': '#662731',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#823D47',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#DCE5DB',
+        'light-on-surface-variant': '#404942',
+        'light-outline': '#707971',
+        'light-outline-variant': '#C0C9BF',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#92D5A8',
+        'dark-primary': '#92D5A8',
+        'dark-on-primary': '#00391E',
+        'dark-primary-container': '#1B5E3A',
+        'dark-on-primary-container': '#92D5A8',
+        'dark-secondary': '#FFB875',
+        'dark-on-secondary': '#4B2800',
+        'dark-secondary-container': '#6B3B00',
+        'dark-on-secondary-container': '#FFEEE1',
+        'dark-tertiary': '#FFB2BA',
+        'dark-on-tertiary': '#571C26',
+        'dark-tertiary-container': '#823D47',
+        'dark-on-tertiary-container': '#FFD9DC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#404942',
+        'dark-on-surface-variant': '#C0C9BF',
+        'dark-outline': '#8A938A',
+        'dark-outline-variant': '#404942',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#296A45',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen">
+
+  <div class="min-h-screen flex flex-col md:flex-row">
+    <!-- Desktop Left Sidebar -->
+    <aside class="hidden md:flex md:flex-col md:w-60 md:shrink-0 min-h-screen bg-light-surface-container-lowest border-r border-light-outline-variant p-gutter-md justify-between">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../landing/LandingPage.html" class="flex items-center gap-gutter-sm px-2 py-1 rounded">
+          <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+          </span>
+          <span class="font-headline text-title-lg text-light-on-surface">TimeBank</span>
+        </a>
+
+        <nav aria-label="Member navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../dashboard/MemberDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../explore/ExploreSkills.html" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-surface-variant text-light-primary font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">explore</span>
+            <span>Explore skills</span>
+          </a>
+          <a href="../bookings/MyBookings.html" class="flex items-center justify-between px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_today</span>
+              <span>My bookings</span>
+            </span>
+            <span class="px-1.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-mono text-label-md tabular-nums">2</span>
+          </a>
+          <a href="../wallet/TimeWallet.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+            <span>Wallet</span>
+          </a>
+          <a href="../settings/ProfileSettings.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span>Profile &amp; settings</span>
+          </a>
+          <a href="../admin/AdminWorkspace.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+            <span>Admin workspace</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-light-outline-variant flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAmPzS8k0pkq6tsnNqJxOCRsLQxZ76hTYwGs4Fv0kzFPHEStGfiE469etNteSkNedRdph5GCmel5EJEJYlD4i2_kCAI3Wsh4VM0HjxeCYImWRqcEnrCx8Z5Z7AxhKhxWxFLUMntFovUc-gOvNfwvvkyDen5rho6Z1XJqU1WoASLD0tuR3QW4BpV5zlLOH3UNo5YEg6fw6LPCltDbeRiu782_1fmgC7DIl6IE955r_oCRthQJ-Mqyg" alt="Maviya Shaikh" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="ef9ee408617b4697===../../images/avatar_maviya.jpg">
+        <div>
+          <p class="font-body text-label-lg text-light-on-surface">Maviya Shaikh</p>
+          <p class="font-mono text-label-md text-light-primary tabular-nums">3.5 cr available</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Top Header -->
+    <header class="md:hidden sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md h-14 flex items-center justify-between">
+      <a href="../explore/ExploreSkills.html" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        <span>Back to Explore</span>
+      </a>
+      <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-label-md tabular-nums">3.5 cr</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-md md:px-gutter-xl py-gutter-lg pb-24 md:pb-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-lg">
+
+      <div class="hidden md:flex items-center justify-between">
+        <a href="../explore/ExploreSkills.html" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-on-surface-variant hover:text-light-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>Back to Explore skills</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../booking-detail/BookingDetail.html" class="inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded border border-light-outline bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat_bubble_outline</span>
+            <span>Message</span>
+          </a>
+          <button id="report-member-btn" type="button" class="inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-body text-label-lg hover:text-light-error hover:border-light-error">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">flag</span>
+            <span>Report</span>
+          </button>
+          <button id="block-member-btn" type="button" class="inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-body text-label-lg hover:text-light-error hover:border-light-error">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">block</span>
+            <span>Block</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="report-banner" class="hidden p-gutter-md rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-between gap-gutter-md">
+        <p id="report-banner-text" class="font-body text-body-md">Report submitted to community moderators (Ref #TB-4092). Thank you for keeping TimeBank safe.</p>
+        <button id="close-report-btn" type="button" class="font-body text-label-lg underline">Dismiss</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Left Column: Profile Info, Skills, Availability, Reviews -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+
+          <!-- Profile Header Card -->
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCc2BBl8Ee13T0w7nNQcYLYXv03qutyc9o6ojBVg9XdFj5RQb7Si5uteEXOCPaBUolJ5XLhG6AC6aHSKXAPumD5K6RzAOa9DAhiUwU1UBPzRd1Hf5zN9AmU87zCgvf5_n9siIYbsqyhqFFtPeAb6TyFUSCnNbCIOW-HjH1UgIpAqQYdnZx3vp64SmJ2_S8Zd6WN2viyvLDx14wYOFP1Dk_-5p0sctA0Hl6qG1vv3b61lnZvHXk" alt="Rahul Sharma" class="w-20 h-20 rounded-full object-cover border border-light-outline-variant shrink-0" data-stitch-original-src="0a255cb7aaaacb28===../../images/avatar_rahul.jpg">
+              <div class="flex-1">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h1 class="font-headline text-headline-md text-light-on-surface">Rahul Sharma</h1>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-md">
+                    <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span>
+                    <span>Reliable • 0 no-shows</span>
+                  </span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-1">Pune, India (IST) • Junior Software Developer</p>
+                <p class="font-mono text-label-md text-light-on-surface mt-1 tabular-nums">4.9 ★ (18 reviews) • 18 hours taught • Member since Aug 2026</p>
+              </div>
+            </div>
+
+            <p class="font-body text-body-lg text-light-on-surface-variant">
+              I work with Python and backend APIs during the day and love helping students build confidence with fundamentals—loops, functions, debugging, and SQL queries. Happy to review your college mini-projects too.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+              <div>
+                <h2 class="font-headline text-title-md text-light-on-surface mb-gutter-xs">Skills offered</h2>
+                <ul class="flex flex-wrap gap-gutter-xs">
+                  <li class="px-3 py-1 rounded-full bg-light-surface-variant text-light-primary font-body text-label-md">Python Basics (Advanced)</li>
+                  <li class="px-3 py-1 rounded-full bg-light-surface-variant text-light-primary font-body text-label-md">SQL &amp; Databases (Intermediate)</li>
+                  <li class="px-3 py-1 rounded-full bg-light-surface-variant text-light-primary font-body text-label-md">Git &amp; GitHub (Intermediate)</li>
+                </ul>
+              </div>
+              <div>
+                <h2 class="font-headline text-title-md text-light-on-surface mb-gutter-xs">Skills wanted</h2>
+                <ul class="flex flex-wrap gap-gutter-xs">
+                  <li class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-md">Spoken English</li>
+                  <li class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-md">UI Design Critique</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Weekly Availability -->
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-title-lg text-light-on-surface">Weekly availability (IST)</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+              <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+                <p class="font-body text-label-lg text-light-on-surface">Thursday</p>
+                <p class="font-mono text-label-md text-light-on-surface-variant tabular-nums">6:30 PM – 8:30 PM</p>
+              </div>
+              <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+                <p class="font-body text-label-lg text-light-on-surface">Saturday</p>
+                <p class="font-mono text-label-md text-light-on-surface-variant tabular-nums">10:00 AM – 1:00 PM</p>
+              </div>
+              <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+                <p class="font-body text-label-lg text-light-on-surface">Sunday</p>
+                <p class="font-mono text-label-md text-light-on-surface-variant tabular-nums">5:00 PM – 7:00 PM</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Member Reviews -->
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-title-lg text-light-on-surface">Member reviews (18)</h2>
+              <span class="font-mono text-title-md text-light-secondary tabular-nums">4.9 ★</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md divide-y divide-light-outline-variant">
+              <article class="pt-gutter-sm first:pt-0 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <p class="font-body text-label-lg text-light-on-surface">Ananya Iyer • Python Basics</p>
+                  <span class="font-mono text-label-md text-light-secondary">5.0 ★</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant">“Rahul explained recursion with simple drawings and let me type every line myself. Super patient and punctual.”</p>
+                <p class="font-mono text-label-md text-light-outline">19 Nov 2026</p>
+              </article>
+
+              <article class="pt-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <p class="font-body text-label-lg text-light-on-surface">Musab Patel • Git &amp; GitHub</p>
+                  <span class="font-mono text-label-md text-light-secondary">5.0 ★</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant">“Helped me fix a messy merge conflict in 20 minutes and showed me a clean workflow for my final year project.”</p>
+                <p class="font-mono text-label-md text-light-outline">08 Nov 2026</p>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Book Action Card -->
+        <aside class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md lg:sticky lg:top-6">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface">Learn with Rahul</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-1">1 hour = 1.0 Time Credit • Online 1:1 video session</p>
+          </div>
+
+          <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant">Your available balance</span>
+            <span class="font-mono text-label-lg text-light-primary tabular-nums">3.5 credits</span>
+          </div>
+
+          <a href="../booking-request/BookingRequest.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_add_on</span>
+            <span>Request a session</span>
+          </a>
+
+          <a href="../booking-detail/BookingDetail.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded border border-light-outline bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat_bubble_outline</span>
+            <span>Message Rahul</span>
+          </a>
+
+          <p class="font-body text-label-md text-light-on-surface-variant">
+            Credits are held in escrow only after you choose a slot and confirm your request.
+          </p>
+        </aside>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="Mobile navigation" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant grid grid-cols-4 h-16">
+    <a href="../dashboard/MemberDashboard.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+      <span class="font-body text-label-md">Home</span>
+    </a>
+    <a href="../explore/ExploreSkills.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-light-primary">
+      <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+      <span class="font-body text-label-md">Explore</span>
+    </a>
+    <a href="../bookings/MyBookings.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_today</span>
+      <span class="font-body text-label-md">Bookings</span>
+    </a>
+    <a href="../wallet/TimeWallet.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance_wallet</span>
+      <span class="font-body text-label-md">Wallet</span>
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      var reportBtn = document.getElementById('report-member-btn');
+      var blockBtn = document.getElementById('block-member-btn');
+      var reportBanner = document.getElementById('report-banner');
+      var reportBannerText = document.getElementById('report-banner-text');
+      var closeReport = document.getElementById('close-report-btn');
+
+      if (reportBtn && reportBanner && reportBannerText) {
+        reportBtn.addEventListener('click', function () {
+          reportBannerText.textContent = 'Report submitted to community moderators (Ref #TB-4092). Thank you for keeping TimeBank safe.';
+          reportBanner.classList.remove('hidden');
+        });
+      }
+      if (blockBtn && reportBanner && reportBannerText) {
+        blockBtn.addEventListener('click', function () {
+          reportBannerText.textContent = 'Rahul Sharma has been blocked. You can manage blocked members anytime in Profile & settings.';
+          reportBanner.classList.remove('hidden');
+        });
+      }
+      if (closeReport && reportBanner) {
+        closeReport.addEventListener('click', function () { reportBanner.classList.add('hidden'); });
+      }
+    })();
+  </script>
+
+
+</body></html>

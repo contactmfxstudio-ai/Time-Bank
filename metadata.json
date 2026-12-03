@@ -1,0 +1,8 @@
+{
+  "name": "TimeBank",
+  "description": "Multi-tenant peer-to-peer skill-exchange marketplace where members earn and spend Time Credits (1 hour = 1 credit).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

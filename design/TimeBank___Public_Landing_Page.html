@@ -1,0 +1,493 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TimeBank — Share an hour. Earn 1 credit. Use it to learn.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e3820cbb4e982179===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1B5E3A',
+        'on-success': '#FFFFFF',
+        'success-container': '#EAF3E9',
+        'on-success-container': '#00391E',
+        'warning': '#8D4F00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEEE1',
+        'on-warning-container': '#4B2800',
+        'light-primary': '#004526',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B5E3A',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#8D4F00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEEE1',
+        'light-on-secondary-container': '#4B2800',
+        'light-tertiary': '#662731',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#823D47',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#DCE5DB',
+        'light-on-surface-variant': '#404942',
+        'light-outline': '#707971',
+        'light-outline-variant': '#C0C9BF',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#92D5A8',
+        'dark-primary': '#92D5A8',
+        'dark-on-primary': '#00391E',
+        'dark-primary-container': '#1B5E3A',
+        'dark-on-primary-container': '#92D5A8',
+        'dark-secondary': '#FFB875',
+        'dark-on-secondary': '#4B2800',
+        'dark-secondary-container': '#6B3B00',
+        'dark-on-secondary-container': '#FFEEE1',
+        'dark-tertiary': '#FFB2BA',
+        'dark-on-tertiary': '#571C26',
+        'dark-tertiary-container': '#823D47',
+        'dark-on-tertiary-container': '#FFD9DC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#404942',
+        'dark-on-surface-variant': '#C0C9BF',
+        'dark-outline': '#8A938A',
+        'dark-outline-variant': '#404942',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#296A45',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Top Public Navigation -->
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+      <a href="LandingPage.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+        <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">schedule</span>
+        </span>
+        <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">TimeBank</span>
+      </a>
+
+      <nav aria-label="Public navigation" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="#how-it-works" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">How it works</a>
+        <a href="#categories" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Browse skills</a>
+        <a href="#trust" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Trust &amp; safety</a>
+        <a href="#faq" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">FAQ</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-gutter-sm">
+        <a href="../login/LoginReset.html" class="px-4 py-2 rounded text-light-on-surface font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">Log in</a>
+        <a href="../register/RegisterVerify.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span data-design-text-token="label-lg">Join free</span>
+        </a>
+      </div>
+
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <!-- Collapsible Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-md">
+      <div class="flex flex-col gap-gutter-sm">
+        <a href="#how-it-works" class="py-2 font-body text-label-lg text-light-on-surface">How it works</a>
+        <a href="#categories" class="py-2 font-body text-label-lg text-light-on-surface">Browse skills</a>
+        <a href="#trust" class="py-2 font-body text-label-lg text-light-on-surface">Trust &amp; safety</a>
+        <a href="#faq" class="py-2 font-body text-label-lg text-light-on-surface">FAQ</a>
+        <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+          <a href="../login/LoginReset.html" class="w-full text-center px-4 py-2.5 rounded border border-light-outline text-light-on-surface font-body text-label-lg">Log in</a>
+          <a href="../register/RegisterVerify.html" class="w-full text-center px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg">Join free</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-xs self-start px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">volunteer_activism</span>
+            <span class="font-body text-label-md" data-design-text-token="label-md">New verified members start with 2 Time Credits</span>
+          </div>
+
+          <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+            Share an hour. Earn 1 credit. Use it to learn.
+          </h1>
+
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+            TimeBank is a peer-to-peer skill community where students and neighbors teach what they know for 1 hour to earn 1 Time Credit—and spend it to learn anything from another member, with zero money involved.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md">
+            <a href="../register/RegisterVerify.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-lg">Join TimeBank</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="../explore/ExploreSkills.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded border border-light-outline bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-lg">Explore skills</span>
+            </a>
+          </div>
+
+          <div class="pt-gutter-md border-t border-light-outline-variant grid grid-cols-3 gap-gutter-md">
+            <div>
+              <p class="font-mono text-title-lg text-light-on-surface tabular-nums">1 hr = 1 cr</p>
+              <p class="font-body text-label-md text-light-on-surface-variant">Equal time value</p>
+            </div>
+            <div>
+              <p class="font-mono text-title-lg text-light-on-surface tabular-nums">140+</p>
+              <p class="font-body text-label-md text-light-on-surface-variant">Verified members</p>
+            </div>
+            <div>
+              <p class="font-mono text-title-lg text-light-on-surface tabular-nums">4.8 / 5</p>
+              <p class="font-body text-label-md text-light-on-surface-variant">Session rating</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCm99pyhLBde6Pl95T9CoMP4Qib50ZdMZzjhLJ6jZ0WVdNOGeQ6TFZ30HvMDXap3O8UWjwSBEjhS_deOJCFqOpZ_Rh3trO1b10nzv4TUTlyu4taov9L3L0lKhPrOZtsn6JH7pxm6gUdMacDHZLprVVmcd5Hx14i-5GS-CmwNMUywXMsOqeqnCevE7B_44FzC5ZJKfxm392Z8VwsAEb4adNTpf5v8PsKrRTXsdTkLhkKLBaiY0uco5RoyOBGyfUZzlk" alt="Two students collaborating over a laptop and notebook in a sunlit campus cafe" class="w-full h-72 md:h-96 object-cover rounded" data-stitch-original-src="3b4f7df56ce1f992===../../images/hero_community_learning.jpg">
+            <div class="p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCc2BBl8Ee13T0w7nNQcYLYXv03qutyc9o6ojBVg9XdFj5RQb7Si5uteEXOCPaBUolJ5XLhG6AC6aHSKXAPumD5K6RzAOa9DAhiUwU1UBPzRd1Hf5zN9AmU87zCgvf5_n9siIYbsqyhqFFtPeAb6TyFUSCnNbCIOW-HjH1UgIpAqQYdnZx3vp64SmJ2_S8Zd6WN2viyvLDx14wYOFP1Dk_-5p0sctA0Hl6qG1vv3b61lnZvHXk" alt="Rahul Sharma" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="0a255cb7aaaacb28===../../images/avatar_rahul.jpg">
+                <div>
+                  <p class="font-body text-label-lg text-light-on-surface">Rahul teaches Python basics</p>
+                  <p class="font-body text-label-md text-light-on-surface-variant">Earns 1 credit • Uses it for Spoken English</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-mono text-label-md tabular-nums">1.0 cr/hr</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="bg-light-surface-container-low border-y border-light-outline-variant py-gutter-xl md:py-section">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+        <div class="max-w-2xl mb-gutter-xl">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-sm" data-design-text-token="headline-lg">How TimeBank works</h2>
+          <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">
+            Everyone’s hour is worth the same. You don’t need to trade directly with the same person—earn credits from anyone and spend them with anyone.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md h-full">
+            <div class="w-11 h-11 rounded bg-light-surface-variant text-light-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person_add</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">1. Join &amp; list your skills</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Verify your email to receive 2 starter Time Credits. Add skills you can help with and skills you want to learn, plus your weekly availability.
+            </p>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md h-full">
+            <div class="w-11 h-11 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">event_available</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">2. Book a live 1:1 session</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Browse verified members by skill and availability. When you request a session, credits are held safely in escrow until both of you confirm it happened.
+            </p>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md h-full">
+            <div class="w-11 h-11 rounded bg-success-container text-on-success-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sync_alt</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">3. Teach to earn more credits</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Share an hour of Python, design feedback, spoken English, or cooking. Once both sides confirm, 1 credit moves directly into your wallet.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Skill Categories -->
+    <section id="categories" class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-gutter-xl">
+        <div>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-xs" data-design-text-token="headline-lg">Popular skill categories</h2>
+          <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">Practical, live help from peers across campus and online.</p>
+        </div>
+        <a href="../explore/ExploreSkills.html" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary hover:underline">
+          <span>Browse all skills</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+        <a href="../explore/ExploreSkills.html?category=Programming" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg hover:border-light-primary transition-colors duration-state-change flex flex-col gap-gutter-sm h-full">
+          <div class="flex items-center justify-between">
+            <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Programming</h3>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">code</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant">Python, React, Git, SQL, and debugging help</p>
+          <span class="font-mono text-label-md text-light-on-surface-variant tabular-nums mt-auto">24 active mentors</span>
+        </a>
+
+        <a href="../explore/ExploreSkills.html?category=English" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg hover:border-light-primary transition-colors duration-state-change flex flex-col gap-gutter-sm h-full">
+          <div class="flex items-center justify-between">
+            <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">English &amp; Speaking</h3>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">record_voice_over</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant">Spoken fluency, presentations, and essay editing</p>
+          <span class="font-mono text-label-md text-light-on-surface-variant tabular-nums mt-auto">18 active mentors</span>
+        </a>
+
+        <a href="../explore/ExploreSkills.html?category=Design" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg hover:border-light-primary transition-colors duration-state-change flex flex-col gap-gutter-sm h-full">
+          <div class="flex items-center justify-between">
+            <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Design</h3>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">palette</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant">Figma basics, UI critique, portfolios, and Canva</p>
+          <span class="font-mono text-label-md text-light-on-surface-variant tabular-nums mt-auto">15 active mentors</span>
+        </a>
+
+        <a href="../explore/ExploreSkills.html?category=Photography" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg hover:border-light-primary transition-colors duration-state-change flex flex-col gap-gutter-sm h-full">
+          <div class="flex items-center justify-between">
+            <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Photography</h3>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">photo_camera</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant">Framing, mobile photography, and Lightroom presets</p>
+          <span class="font-mono text-label-md text-light-on-surface-variant tabular-nums mt-auto">9 active mentors</span>
+        </a>
+
+        <a href="../explore/ExploreSkills.html?category=Career%20Help" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg hover:border-light-primary transition-colors duration-state-change flex flex-col gap-gutter-sm h-full">
+          <div class="flex items-center justify-between">
+            <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Career Help</h3>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">work_outline</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant">Resume reviews, mock interviews, and LinkedIn tips</p>
+          <span class="font-mono text-label-md text-light-on-surface-variant tabular-nums mt-auto">19 active mentors</span>
+        </a>
+
+        <a href="../explore/ExploreSkills.html?category=Cooking" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg hover:border-light-primary transition-colors duration-state-change flex flex-col gap-gutter-sm h-full">
+          <div class="flex items-center justify-between">
+            <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Cooking</h3>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">soup_kitchen</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant">Quick hostel meals, meal prep, and sourdough basics</p>
+          <span class="font-mono text-label-md text-light-on-surface-variant tabular-nums mt-auto">11 active mentors</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Trust & Safety Section -->
+    <section id="trust" class="bg-light-surface-container-low border-y border-light-outline-variant py-gutter-xl md:py-section">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-sm" data-design-text-token="headline-lg">Built for fair, trusted exchanges</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">
+              Every session is backed by transparent profiles, escrow credit holds, and human moderation if something goes wrong.
+            </p>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">verified_user</span>
+              <h3 class="font-headline text-title-md text-light-on-surface">Verified profiles</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Email-verified members with visible completed hours and reliability records.</p>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-secondary text-headline-md" aria-hidden="true">lock_clock</span>
+              <h3 class="font-headline text-title-md text-light-on-surface">Escrow protection</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Credits are held while pending and released only after both parties confirm.</p>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">flag</span>
+              <h3 class="font-headline text-title-md text-light-on-surface">Session reporting</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Report no-shows or issues within 48 hours for a fair moderator review.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="max-w-4xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section">
+      <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-xl text-center" data-design-text-token="headline-lg">Frequently asked questions</h2>
+      <div class="flex flex-col gap-gutter-md" id="faq-list">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md">
+          <button type="button" class="faq-toggle w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md" aria-expanded="true">
+            <span class="font-headline text-title-md text-light-on-surface">How do I get my first Time Credits?</span>
+            <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">expand_less</span>
+          </button>
+          <div class="faq-panel px-gutter-lg pb-gutter-md font-body text-body-md text-light-on-surface-variant">
+            Every new member receives 2 free Time Credits as soon as they verify their email address. You can book your first learning session right away, or earn more credits by teaching a skill.
+          </div>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md">
+          <button type="button" class="faq-toggle w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md" aria-expanded="false">
+            <span class="font-headline text-title-md text-light-on-surface">Do I have to trade with the same person?</span>
+            <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+          <div class="faq-panel hidden px-gutter-lg pb-gutter-md font-body text-body-md text-light-on-surface-variant">
+            No. TimeBank uses a shared credit ledger. You can teach video editing to one member, earn 1 credit, and spend it to learn Python or spoken English from someone else.
+          </div>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md">
+          <button type="button" class="faq-toggle w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md" aria-expanded="false">
+            <span class="font-headline text-title-md text-light-on-surface">What happens if someone cancels or doesn’t show up?</span>
+            <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+          <div class="faq-panel hidden px-gutter-lg pb-gutter-md font-body text-body-md text-light-on-surface-variant">
+            Cancelling at least 24 hours before the session refunds 100% of your held credits. If a teacher cancels or doesn’t show up, your held credits are refunded in full and you can report the session directly from My Bookings.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant py-gutter-xl">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+        </span>
+        <div>
+          <p class="font-headline text-title-md text-light-on-surface">TimeBank</p>
+          <p class="font-body text-label-md text-light-on-surface-variant">Community skill exchange • 1 hour = 1 Time Credit</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-lg font-body text-body-md text-light-on-surface-variant">
+        <a href="#how-it-works" class="hover:text-light-primary">How it works</a>
+        <a href="../explore/ExploreSkills.html" class="hover:text-light-primary">Explore skills</a>
+        <a href="#trust" class="hover:text-light-primary">Community guidelines</a>
+        <a href="../login/LoginReset.html" class="hover:text-light-primary">Log in</a>
+        <a href="../register/RegisterVerify.html" class="hover:text-light-primary">Join free</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          var expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', String(!expanded));
+          mobileMenu.classList.toggle('hidden');
+        });
+      }
+
+      var toggles = document.querySelectorAll('.faq-toggle');
+      toggles.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var panel = btn.nextElementSibling;
+          var icon = btn.querySelector('.material-symbols-outlined');
+          var isOpen = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!isOpen));
+          panel.classList.toggle('hidden');
+          if (icon) icon.textContent = isOpen ? 'expand_more' : 'expand_less';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

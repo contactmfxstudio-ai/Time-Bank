@@ -1,0 +1,478 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Skills — TimeBank</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e3820cbb4e982179===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1B5E3A',
+        'on-success': '#FFFFFF',
+        'success-container': '#EAF3E9',
+        'on-success-container': '#00391E',
+        'warning': '#8D4F00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEEE1',
+        'on-warning-container': '#4B2800',
+        'light-primary': '#004526',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B5E3A',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#8D4F00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEEE1',
+        'light-on-secondary-container': '#4B2800',
+        'light-tertiary': '#662731',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#823D47',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#DCE5DB',
+        'light-on-surface-variant': '#404942',
+        'light-outline': '#707971',
+        'light-outline-variant': '#C0C9BF',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#92D5A8',
+        'dark-primary': '#92D5A8',
+        'dark-on-primary': '#00391E',
+        'dark-primary-container': '#1B5E3A',
+        'dark-on-primary-container': '#92D5A8',
+        'dark-secondary': '#FFB875',
+        'dark-on-secondary': '#4B2800',
+        'dark-secondary-container': '#6B3B00',
+        'dark-on-secondary-container': '#FFEEE1',
+        'dark-tertiary': '#FFB2BA',
+        'dark-on-tertiary': '#571C26',
+        'dark-tertiary-container': '#823D47',
+        'dark-on-tertiary-container': '#FFD9DC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#404942',
+        'dark-on-surface-variant': '#C0C9BF',
+        'dark-outline': '#8A938A',
+        'dark-outline-variant': '#404942',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#296A45',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen">
+
+  <div class="min-h-screen flex flex-col md:flex-row">
+    <!-- Desktop Left Sidebar -->
+    <aside class="hidden md:flex md:flex-col md:w-60 md:shrink-0 min-h-screen bg-light-surface-container-lowest border-r border-light-outline-variant p-gutter-md justify-between">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../landing/LandingPage.html" class="flex items-center gap-gutter-sm px-2 py-1 rounded">
+          <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+          </span>
+          <span class="font-headline text-title-lg text-light-on-surface">TimeBank</span>
+        </a>
+
+        <nav aria-label="Member navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../dashboard/MemberDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../explore/ExploreSkills.html" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-surface-variant text-light-primary font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">explore</span>
+            <span>Explore skills</span>
+          </a>
+          <a href="../bookings/MyBookings.html" class="flex items-center justify-between px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_today</span>
+              <span>My bookings</span>
+            </span>
+            <span class="px-1.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-mono text-label-md tabular-nums">2</span>
+          </a>
+          <a href="../wallet/TimeWallet.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+            <span>Wallet</span>
+          </a>
+          <a href="../settings/ProfileSettings.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span>Profile &amp; settings</span>
+          </a>
+          <a href="../admin/AdminWorkspace.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+            <span>Admin workspace</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-light-outline-variant flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAmPzS8k0pkq6tsnNqJxOCRsLQxZ76hTYwGs4Fv0kzFPHEStGfiE469etNteSkNedRdph5GCmel5EJEJYlD4i2_kCAI3Wsh4VM0HjxeCYImWRqcEnrCx8Z5Z7AxhKhxWxFLUMntFovUc-gOvNfwvvkyDen5rho6Z1XJqU1WoASLD0tuR3QW4BpV5zlLOH3UNo5YEg6fw6LPCltDbeRiu782_1fmgC7DIl6IE955r_oCRthQJ-Mqyg" alt="Maviya Shaikh" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="ef9ee408617b4697===../../images/avatar_maviya.jpg">
+        <div>
+          <p class="font-body text-label-lg text-light-on-surface">Maviya Shaikh</p>
+          <p class="font-mono text-label-md text-light-primary tabular-nums">3.5 cr available</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Top Header -->
+    <header class="md:hidden sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md h-14 flex items-center justify-between">
+      <a href="../landing/LandingPage.html" class="flex items-center gap-gutter-sm">
+        <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+        </span>
+        <span class="font-headline text-title-md text-light-on-surface">Explore skills</span>
+      </a>
+      <a href="../wallet/TimeWallet.html" class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-label-md tabular-nums">3.5 cr</a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-md md:px-gutter-xl py-gutter-lg pb-24 md:pb-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-lg">
+
+      <div>
+        <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Explore skills</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant">Find verified members to learn from. Every 60-minute session costs 1.0 Time Credit.</p>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <section aria-label="Search and filters" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+          <div class="md:col-span-5 relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-light-outline text-title-lg pointer-events-none" aria-hidden="true">search</span>
+            <input id="skill-search" type="search" placeholder="Search by skill, person, or keyword..." class="w-full rounded border border-light-outline bg-light-surface-container-lowest pl-10 pr-4 py-2.5 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </div>
+
+          <div class="md:col-span-3">
+            <select id="filter-category" aria-label="Filter by category" class="w-full rounded border border-light-outline bg-light-surface-container-lowest px-3 py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary">
+              <option value="all">All categories</option>
+              <option value="Programming">Programming</option>
+              <option value="English">English</option>
+              <option value="Design">Design</option>
+              <option value="Photography">Photography</option>
+              <option value="Career Help">Career Help</option>
+              <option value="Cooking">Cooking</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-2">
+            <select id="filter-rating" aria-label="Filter by minimum rating" class="w-full rounded border border-light-outline bg-light-surface-container-lowest px-3 py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary">
+              <option value="0">Any rating</option>
+              <option value="4.8">4.8★ &amp; up</option>
+              <option value="4.9">4.9★ &amp; up</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-2 flex items-center">
+            <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+              <input id="filter-online" type="checkbox" checked class="rounded border-light-outline text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-md text-light-on-surface">Online only</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+          <div class="flex flex-wrap items-center gap-gutter-xs" id="day-chips">
+            <button type="button" data-day="all" class="day-chip px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-body text-label-md">Any day</button>
+            <button type="button" data-day="Weekdays" class="day-chip px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-body text-label-md hover:bg-light-surface-variant">Weekdays</button>
+            <button type="button" data-day="Weekends" class="day-chip px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-body text-label-md hover:bg-light-surface-variant">Weekends</button>
+            <button type="button" data-day="Evenings" class="day-chip px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-body text-label-md hover:bg-light-surface-variant">Evenings</button>
+          </div>
+          <p id="results-count" class="font-mono text-label-md text-light-on-surface-variant tabular-nums">Showing 5 mentors</p>
+        </div>
+      </section>
+
+      <!-- Skill Results Grid -->
+      <section id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+        <!-- Populated by JS for live search/filter -->
+      </section>
+
+      <!-- Empty Search State -->
+      <div id="skills-empty" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-headline-lg text-light-outline" aria-hidden="true">search_off</span>
+        <div>
+          <h2 class="font-headline text-title-lg text-light-on-surface">No matching mentors found</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">Try clearing a filter or searching a broader keyword like “Python” or “English”.</p>
+        </div>
+        <button id="clear-filters-btn" type="button" class="px-4 py-2 rounded border border-light-outline bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low">
+          Clear all filters
+        </button>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="Mobile navigation" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant grid grid-cols-4 h-16">
+    <a href="../dashboard/MemberDashboard.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+      <span class="font-body text-label-md">Home</span>
+    </a>
+    <a href="../explore/ExploreSkills.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-light-primary">
+      <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+      <span class="font-body text-label-md">Explore</span>
+    </a>
+    <a href="../bookings/MyBookings.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_today</span>
+      <span class="font-body text-label-md">Bookings</span>
+    </a>
+    <a href="../wallet/TimeWallet.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance_wallet</span>
+      <span class="font-body text-label-md">Wallet</span>
+    </a>
+  </nav>
+
+  <script data-stitch-original-script="0a255cb7aaaacb28===../../images/avatar_rahul.jpg|||51668ed7e2bbef98===../../images/avatar_ananya.jpg|||7891aa034ecb75f2===../../images/avatar_musab.jpg|||dd493b8c38261be2===../../images/avatar_kabir.jpg|||513b2d823f31b5b0===../../images/avatar_priya.jpg">
+    (function () {
+      var mentors = [
+        {
+          name: 'Rahul Sharma',
+          avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrCc2BBl8Ee13T0w7nNQcYLYXv03qutyc9o6ojBVg9XdFj5RQb7Si5uteEXOCPaBUolJ5XLhG6AC6aHSKXAPumD5K6RzAOa9DAhiUwU1UBPzRd1Hf5zN9AmU87zCgvf5_n9siIYbsqyhqFFtPeAb6TyFUSCnNbCIOW-HjH1UgIpAqQYdnZx3vp64SmJ2_S8Zd6WN2viyvLDx14wYOFP1Dk_-5p0sctA0Hl6qG1vv3b61lnZvHXk',
+          skill: 'Python & Data Structures',
+          category: 'Programming',
+          desc: 'Hands-on debugging, loops, functions, and placement coding prep.',
+          rating: 4.9,
+          hours: 18,
+          availability: 'Weekdays • Evenings',
+          days: ['Weekdays', 'Evenings'],
+          online: true
+        },
+        {
+          name: 'Ananya Iyer',
+          avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrCBd3TvbQVQt4Vte-izia57KOWEPygNvUjg7cs2KuNFwI7eB9zd9m8EPyL8yfOuqfQiN5mMj_TQe0dfe7arFiqXAHW9NQPqaQDqgdApmKCJQixa41jBLfj18wwIUhGmQfO-prfArmtFVbR7ilSLaEGCL-5rx8OyvEkKVDMYUqjgce0rIYoyU8irGcw-mnB-IJACeeJCTAJihTYcNkP-rBG1lymT3kVNZwUlyH6nqVt9ER1UpiZrAg',
+          skill: 'Figma & UI Design Critique',
+          category: 'Design',
+          desc: 'Learn auto-layout, clean typography, and portfolio case study reviews.',
+          rating: 4.9,
+          hours: 21,
+          availability: 'Weekends • Evenings',
+          days: ['Weekends', 'Evenings'],
+          online: true
+        },
+        {
+          name: 'Musab Patel',
+          avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrDec73ClxBlNJ8XbW2ihoRh4z3LX67JkjbyK1HlO3BwAQc6gCp6FDVwHJQL2csAzAmVUzyXvsC9SZX3bwTl6CCZVwLf0w1wOiLbjq4oNbKswc282mVRZQqHRiiBLrqDNLK-e2YrGfcNUAX-7yo3PxkqqApehhlQtWycTqnjJa6z0Uy-exAh3ZipQY-aquUxqLm_fC7RwxNUOjlJb1PCy7NMVBHbTf8j1GckRKUhHXULfXIKpta8',
+          skill: 'Spoken English & Presentations',
+          category: 'English',
+          desc: 'Conversational confidence, mock HR interviews, and essay clarity.',
+          rating: 4.8,
+          hours: 12,
+          availability: 'Weekdays • Evenings',
+          days: ['Weekdays', 'Evenings'],
+          online: true
+        },
+        {
+          name: 'Kabir Verma',
+          avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrBrru6umxTdIMwlNjvYQ-v6ZTWrr25a_5voG_lnyMGpQcRWq25z8Zkpa2_W0Nj-khVdU7QzgRcW4umOCrjEuPugJ9PutNVtarNVtoGFDfyVunQ8AXxf3gcjBwR-JZm9Nz5xYv1N9_nt9efOh2xJTc7zl6v-IDKpaqhUq6sg5C2xeip9GG8ETM-UwN86hUOgI0pgjNTYT0jFQN1XE2k0aUnzclV7HC6IBjCtyPwrlLYG_s371zpf',
+          skill: 'Portrait Photography & Lightroom',
+          category: 'Photography',
+          desc: 'Natural lighting, framing on any camera, and clean color grading.',
+          rating: 4.7,
+          hours: 9,
+          availability: 'Weekends',
+          days: ['Weekends'],
+          online: true
+        },
+        {
+          name: 'Priya Nair',
+          avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrAdO9DqYWuhJLIcdDU_dHChHoJ4DnT7jE7uIZmRyBT4FV2JJ0_vpzTRWk02R76YEzd519J9cDJRwG2RVsU-26WR3BriPZtpTvKF5WoE7dDg46DqTqCwmJCu8dgFwcRDQAqb30xaT-FCZ8Y7KMIELPvtxdycqC3cZT8km6GvyHRjyzU5wKllaIF80bAJ5NG02_9zvnQgk4RYK1M0EwT1YaTsXeoolYiQogY2oWimZai2VzuyJenS',
+          skill: 'Budget Meal Prep & Baking',
+          category: 'Cooking',
+          desc: 'Fast, healthy 20-minute student meals and beginner sourdough.',
+          rating: 4.8,
+          hours: 14,
+          availability: 'Weekends • Evenings',
+          days: ['Weekends', 'Evenings'],
+          online: true
+        }
+      ];
+
+      var grid = document.getElementById('skills-grid');
+      var empty = document.getElementById('skills-empty');
+      var countEl = document.getElementById('results-count');
+      var searchInput = document.getElementById('skill-search');
+      var catSelect = document.getElementById('filter-category');
+      var ratingSelect = document.getElementById('filter-rating');
+      var onlineCheck = document.getElementById('filter-online');
+      var activeDay = 'all';
+
+      function render() {
+        var q = searchInput.value.trim().toLowerCase();
+        var cat = catSelect.value;
+        var minRating = parseFloat(ratingSelect.value);
+        var onlineOnly = onlineCheck.checked;
+
+        var filtered = mentors.filter(function (m) {
+          var matchQ = !q || m.name.toLowerCase().indexOf(q) !== -1 || m.skill.toLowerCase().indexOf(q) !== -1 || m.desc.toLowerCase().indexOf(q) !== -1;
+          var matchCat = cat === 'all' || m.category === cat;
+          var matchRating = m.rating >= minRating;
+          var matchOnline = !onlineOnly || m.online;
+          var matchDay = activeDay === 'all' || m.days.indexOf(activeDay) !== -1;
+          return matchQ && matchCat && matchRating && matchOnline && matchDay;
+        });
+
+        countEl.textContent = 'Showing ' + filtered.length + (filtered.length === 1 ? ' mentor' : ' mentors');
+        grid.innerHTML = '';
+
+        if (filtered.length === 0) {
+          grid.classList.add('hidden');
+          empty.classList.remove('hidden');
+          return;
+        }
+
+        grid.classList.remove('hidden');
+        empty.classList.add('hidden');
+
+        filtered.forEach(function (m) {
+          var card = document.createElement('article');
+          card.setAttribute('data-component-id', 'card-action');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'action');
+          card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full';
+          card.innerHTML =
+            '<div class="flex flex-col gap-gutter-sm">' +
+              '<div class="flex items-center justify-between gap-gutter-sm">' +
+                '<div class="flex items-center gap-gutter-sm">' +
+                  '<img src="' + m.avatar + '" alt="' + m.name + '" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0">' +
+                  '<div class="min-w-0">' +
+                    '<h2 class="font-headline text-title-md text-light-on-surface">' + m.name + '</h2>' +
+                    '<p class="font-body text-label-md text-light-on-surface-variant">' + m.rating.toFixed(1) + ' ★ • ' + m.hours + ' hrs</p>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<span class="self-start px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-body text-label-md">' + m.category + '</span>' +
+              '<h3 class="font-headline text-title-md text-light-primary">' + m.skill + '</h3>' +
+              '<p class="font-body text-body-md text-light-on-surface-variant">' + m.desc + '</p>' +
+            '</div>' +
+            '<div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">' +
+              '<div>' +
+                '<p class="font-mono text-label-md text-light-secondary tabular-nums">1 credit / hr</p>' +
+                '<p class="font-body text-label-md text-light-on-surface-variant">' + m.availability + '</p>' +
+              '</div>' +
+              '<a href="../profile/MemberProfile.html" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">View profile</a>' +
+            '</div>';
+          grid.appendChild(card);
+        });
+      }
+
+      searchInput.addEventListener('input', render);
+      catSelect.addEventListener('change', render);
+      ratingSelect.addEventListener('change', render);
+      onlineCheck.addEventListener('change', render);
+
+      document.querySelectorAll('.day-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeDay = chip.getAttribute('data-day');
+          document.querySelectorAll('.day-chip').forEach(function (c) {
+            var isSelected = c.getAttribute('data-day') === activeDay;
+            c.className = isSelected
+              ? 'day-chip px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-body text-label-md'
+              : 'day-chip px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-body text-label-md hover:bg-light-surface-variant';
+          });
+          render();
+        });
+      });
+
+      document.getElementById('clear-filters-btn').addEventListener('click', function () {
+        searchInput.value = '';
+        catSelect.value = 'all';
+        ratingSelect.value = '0';
+        onlineCheck.checked = false;
+        activeDay = 'all';
+        document.querySelector('.day-chip[data-day="all"]').click();
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

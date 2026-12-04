@@ -7,18 +7,18 @@ import { HERO_IMAGE_URL } from '../../api/seedData';
 const steps = [
   {
     icon: Users,
-    title: 'Join your community',
-    description: 'Verify your email to receive 2 starter credits. Add the skills you can teach and when you’re available.',
+    title: 'Offer a skill as a student',
+    description: 'Join your campus and verify your email. Open Profile, add a skill you can teach, and set your weekly availability so classmates can find you in Explore.',
   },
   {
     icon: BookOpen,
     title: 'Book time with a peer',
-    description: 'Request a 30–120 minute session. Credits are held while your teacher confirms the booking and adds a meeting link.',
+    description: 'Pick a skill and request a 30–120 minute session in Explore. The student teaching accepts and adds a private meeting link. Open Bookings to join at the agreed time.',
   },
   {
     icon: Wallet,
     title: 'Confirm and earn',
-    description: 'After the session, both members confirm it. The held credits move to the teacher’s wallet, ready to spend on another skill.',
+    description: 'After teaching, the mentor confirms delivery and the learner confirms receipt. TimeBank transfers the held credits to the mentor. One hour earns one credit.',
   },
 ];
 
@@ -133,7 +133,7 @@ export const LandingPage: React.FC = () => {
         <section id="how-it-works" className="tb-wrap tb-section">
           <div className="tb-section-heading">
             <h2>How TimeBank works</h2>
-            <p>Earn time credits with one person and spend them with another.</p>
+            <p>Classmates teach one another in scheduled sessions. Use Explore to find a peer, Bookings to manage the session, and Wallet to see your credits.</p>
           </div>
           <div className="tb-step-grid">
             {steps.map(({ icon: Icon, title, description }) => (
@@ -144,6 +144,18 @@ export const LandingPage: React.FC = () => {
               </article>
             ))}
           </div>
+          <article className="tb-step mt-4">
+            <h3>Example: Teach Python, learn design</h3>
+            <p>Offer a one-hour Python lesson and teach it using the link in your booking. After both students confirm completion, you earn one Time Credit. You can spend it on a one-hour Figma lesson with another student.</p>
+            <div className="mt-4 flex flex-wrap gap-4">
+              <button type="button" className="tb-text-link" onClick={() => navigate(session.authenticated ? `/t/${session.activeTenantSlug ?? 'fergusson-campus'}/profile` : '/register')}>
+                {session.authenticated ? 'Offer a skill on your profile' : 'Join to offer a skill'} <ArrowRight size={17} aria-hidden="true" />
+              </button>
+              <button type="button" className="tb-text-link" onClick={() => navigate('/browse')}>
+                Browse skills <ArrowRight size={17} aria-hidden="true" />
+              </button>
+            </div>
+          </article>
         </section>
 
         <section className="tb-wrap tb-section tb-skill-section">

@@ -54,7 +54,7 @@ export const RegisterPage: React.FC = () => {
       });
       setPendingVerifyEmail(email.trim().toLowerCase());
       setSimEmail(res.simulatedEmail ?? null);
-      if (adapterMode === 'real') setResendInfo(res.message);
+      if (adapterMode === 'real') setResendInfo(res.simulatedEmail ? res.message : 'Verification requested. If you are waiting for a link, check your inbox and spam folder. If nothing arrives, contact TimeBank support.');
       refreshSimulatedEmails();
     } catch (err) {
       if (err instanceof ApiError && err.details) {
@@ -87,7 +87,7 @@ export const RegisterPage: React.FC = () => {
     setResendInfo(null);
     try {
       const res = await api.resendVerification(pendingVerifyEmail);
-      setResendInfo(res.message);
+      setResendInfo(res.simulatedEmail ? res.message : 'Verification requested. If you are waiting for a link, check your inbox and spam folder. If nothing arrives, contact TimeBank support.');
       if (res.simulatedEmail) setSimEmail(res.simulatedEmail);
       refreshSimulatedEmails();
     } catch (err) {

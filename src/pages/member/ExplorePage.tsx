@@ -231,7 +231,7 @@ export const ExplorePage: React.FC<{ tenantSlug: string }> = ({ tenantSlug }) =>
         {loading && <LoadingSkeleton rows={4} label="Searching community teachers…" />}
         {!loading && error != null && <ErrorBanner error={error} onRetry={() => void load()} />}
 
-        {!loading && result && result.total === 0 && <ExploreSkillCatalog skills={result.skills} />}
+        {!loading && result && result.total === 0 && <ExploreSkillCatalog skills={result.skills} onSelect={(skill) => { setQueryText(skill.name); setPage(1); void load({ q: skill.name, page: 1 }); }} />}
 
         {!loading && result && result.items.length === 0 && (
           <div className="space-y-3">

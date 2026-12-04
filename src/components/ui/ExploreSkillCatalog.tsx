@@ -1,6 +1,6 @@
 import type { SkillItem } from '../../types/domain';
 
-export function ExploreSkillCatalog({ skills }: { skills: SkillItem[] }) {
+export function ExploreSkillCatalog({ skills, onSelect }: { skills: SkillItem[]; onSelect: (skill: SkillItem) => void }) {
   if (skills.length === 0) return null;
 
   return (
@@ -15,9 +15,13 @@ export function ExploreSkillCatalog({ skills }: { skills: SkillItem[] }) {
       </div>
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {skills.map((skill) => (
-          <li key={skill.id} className="tb-mentor-card border border-[#E2DFD7] bg-white p-4">
+          <li key={skill.id}>
+            <button type="button" onClick={() => onSelect(skill)}
+              className="tb-mentor-card w-full border border-[#E2DFD7] bg-white p-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2">
             <span className="text-xs text-[#42546B]">{skill.categoryName}</span>
-            <p className="font-display font-semibold text-[#0F2137]">{skill.name}</p>
+            <span className="block font-display font-semibold text-[#0F2137]">{skill.name}</span>
+              <span className="mt-1 block text-xs font-semibold text-[#0D6E6E]">Search mentors →</span>
+            </button>
           </li>
         ))}
       </ul>

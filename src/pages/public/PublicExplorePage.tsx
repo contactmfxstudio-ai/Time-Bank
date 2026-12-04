@@ -172,7 +172,7 @@ export const PublicExplorePage: React.FC = () => {
         {error != null && <ErrorBanner error={error} onRetry={() => void load()} />}
         {loading && <LoadingSkeleton rows={3} />}
 
-        {!loading && data && data.total === 0 && <ExploreSkillCatalog skills={data.skills} />}
+        {!loading && data && data.total === 0 && <ExploreSkillCatalog skills={data.skills} onSelect={(skill) => { setPage(1); setCategory(skill.categoryId); setQ(skill.name); }} />}
 
         {!loading && data && data.items.length === 0 && (
           <EmptyState

@@ -173,7 +173,7 @@ export const PublicExplorePage: React.FC = () => {
         {error != null && <ErrorBanner error={error} onRetry={() => void load()} />}
         {loading && <LoadingSkeleton rows={3} />}
 
-        {!loading && data && data.total === 0 && <ExploreSkillCatalog skills={data.skills} onSelect={(skill) => { setPage(1); setCategory(skill.categoryId); setQ(skill.name); }} />}
+        {!loading && data && <ExploreSkillCatalog skills={data.skills} onSelect={(skill) => { setPage(1); setCategory(skill.categoryName); setQ(skill.name); }} />}
 
         {!loading && data && data.items.length === 0 && (
           <EmptyState
@@ -227,7 +227,7 @@ export const PublicExplorePage: React.FC = () => {
                       {t.primarySkillName} · {t.level}
                     </p>
                     <p className="text-xs text-[#42546B] mt-1">
-                      Next availability: <span className="font-mono">{t.nextAvailableLabel}</span>
+                      {hasDemoLesson(t.userId) ? 'Example slot:' : 'Next availability:'} <span className="font-mono">{t.nextAvailableLabel}</span>
                     </p>
                   </div>
                 </div>
@@ -289,7 +289,7 @@ export const PublicExplorePage: React.FC = () => {
             ) : (
             <div className="pt-2 border-t border-[#E2DFD7] flex items-center justify-between gap-3">
               <p className="text-xs text-[#64748B]">
-                Sign in as a verified community member to book or message.
+                Sign in as a community member to book or message.
               </p>
               <button
                 type="button"

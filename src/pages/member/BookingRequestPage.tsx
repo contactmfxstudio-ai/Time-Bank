@@ -1,3 +1,4 @@
+import { DemoLessonLink, hasDemoLesson } from '../../components/ui/DemoLessonLink';
 import React, { useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, ArrowLeft, Calendar, CheckCircle2, Clock, RefreshCw } from 'lucide-react';
 import { AppShell } from '../../components/layout/AppShell';
@@ -208,6 +209,18 @@ export const BookingRequestPage: React.FC<{
       setSubmitError(err);
     }
   };
+
+  if (hasDemoLesson(teacherId)) {
+    return (
+      <AppShell tenantSlug={tenantSlug} activeNav="explore" pageTitle="Demo lesson">
+        <section className="space-y-3 rounded-lg border border-[#E2DFD7] bg-white p-5">
+          <h2 className="font-display text-lg font-semibold text-[#0F2137]">Practice at your own pace</h2>
+          <p className="text-sm text-[#42546B]">This demo profile has a self-guided lesson. No credits or meeting booking are needed.</p>
+          <DemoLessonLink userId={teacherId} />
+        </section>
+      </AppShell>
+    );
+  }
 
   return (
     <AppShell tenantSlug={tenantSlug} activeNav="explore" pageTitle="Request a Session">

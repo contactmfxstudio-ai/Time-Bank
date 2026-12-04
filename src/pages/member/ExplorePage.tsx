@@ -232,7 +232,7 @@ export const ExplorePage: React.FC<{ tenantSlug: string }> = ({ tenantSlug }) =>
         {loading && <LoadingSkeleton rows={4} label="Searching community teachers…" />}
         {!loading && error != null && <ErrorBanner error={error} onRetry={() => void load()} />}
 
-        {!loading && result && result.total === 0 && <ExploreSkillCatalog skills={result.skills} onSelect={(skill) => { setQueryText(skill.name); setPage(1); void load({ q: skill.name, page: 1 }); }} />}
+        {!loading && result && <ExploreSkillCatalog skills={result.skills} onSelect={(skill) => { setQueryText(skill.name); setPage(1); void load({ q: skill.name, page: 1 }); }} />}
 
         {!loading && result && result.items.length === 0 && (
           <div className="space-y-3">
@@ -313,10 +313,10 @@ export const ExplorePage: React.FC<{ tenantSlug: string }> = ({ tenantSlug }) =>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-3 pt-2 border-t border-[#F2F0EB]">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#F2F0EB]">
                     <span className="inline-flex items-center gap-1.5 text-xs text-[#42546B]">
                       <Calendar className="w-3.5 h-3.5 text-[#0D6E6E]" aria-hidden="true" />
-                      <span>Next: {teacher.nextAvailableLabel}</span>
+                      <span>{hasDemoLesson(teacher.userId) ? 'Example slot:' : 'Next:'} {teacher.nextAvailableLabel}</span>
                     </span>
                     <div className="flex items-center gap-2 shrink-0">
                       <button

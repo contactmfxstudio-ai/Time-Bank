@@ -95,11 +95,7 @@ export const BookingDetailPage: React.FC<{ tenantSlug: string; bookingId: string
     try {
       const res = await api.getBookingDetail(tenantSlug, bookingId);
       setDetail(res);
-      const refSlug = res.booking.referenceCode.toLowerCase().replace(/[^a-z0-9-]/g, '');
-      setAcceptLink(
-        res.booking.meetingLink ??
-          `https://meet.jit.si/timebank-${refSlug}-${Math.random().toString(36).slice(2, 6)}`
-      );
+      setAcceptLink(res.booking.meetingLink ?? '');
       setEditedLink(res.booking.meetingLink ?? '');
     } catch (err) {
       setDetail(null);
@@ -382,7 +378,7 @@ export const BookingDetailPage: React.FC<{ tenantSlug: string; bookingId: string
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 text-xs font-mono text-[#0D6E6E] underline break-all"
                       >
-                        <span>{bk.meetingLink}</span>
+                        <span>{new URL(bk.meetingLink).hostname === 'meet.google.com' ? 'Join Google Meet' : 'Open meeting link'}</span>
                         <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       </a>
                       {isTeacher && bk.status === 'Scheduled' && (
@@ -398,7 +394,7 @@ export const BookingDetailPage: React.FC<{ tenantSlug: string; bookingId: string
                   ) : (
                     <p className="text-xs text-[#64748B]">
                       {bk.status === 'Requested'
-                        ? 'Generated or supplied by the teacher upon accepting.'
+                        ? 'The teacher adds the meeting link when accepting.'
                         : 'No external HTTPS meeting link on file.'}
                     </p>
                   )}
@@ -899,9 +895,20 @@ export const BookingDetailPage: React.FC<{ tenantSlug: string; bookingId: string
           }}
           className="space-y-4"
         >
-          <p className="text-xs text-[#42546B]">
-            Provide a valid HTTPS external meeting URL (e.g., Jitsi or Google Meet). Only you and the learner can see it.
-          </p>
+          <div className="space-y-2">
+            <a
+              href="https://meet.google.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#0D6E6E] px-3 py-2 text-xs font-semibold text-[#0D6E6E]"
+            >
+              Create Google Meet <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+            <p className="text-xs text-[#42546B]">
+              In Google Meet, select New meeting → Create a meeting for later. Copy the link and paste it below.
+              Only the booking participants can see the saved link.
+            </p>
+          </div>
           <div>
             <label htmlFor="accept-url" className="block text-xs font-medium text-[#0F2137] mb-1">
               HTTPS Meeting Link
@@ -912,7 +919,7 @@ export const BookingDetailPage: React.FC<{ tenantSlug: string; bookingId: string
               required
               value={acceptLink}
               onChange={(e) => setAcceptLink(e.target.value)}
-              placeholder="https://meet.jit.si/..."
+              placeholder="https://meet.google.com/…"
               className="w-full rounded-md border border-[#C5C0B4] px-3 py-2 text-sm font-mono text-[#0F2137]"
             />
           </div>
@@ -1060,6 +1067,20 @@ export const BookingDetailPage: React.FC<{ tenantSlug: string; bookingId: string
           }}
           className="space-y-4"
         >
+          <div className="space-y-2">
+            <a
+              href="https://meet.google.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#0D6E6E] px-3 py-2 text-xs font-semibold text-[#0D6E6E]"
+            >
+              Create Google Meet <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+            <p className="text-xs text-[#42546B]">
+              In Google Meet, select New meeting → Create a meeting for later. Copy the link and paste it below.
+              Only the booking participants can see the saved link.
+            </p>
+          </div>
           <div>
             <label htmlFor="edit-url" className="block text-xs font-medium text-[#0F2137] mb-1">
               HTTPS Meeting URL

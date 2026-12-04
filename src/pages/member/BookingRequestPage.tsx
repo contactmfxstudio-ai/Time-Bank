@@ -463,7 +463,7 @@ export const BookingRequestPage: React.FC<{
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-1.5 text-xs text-[#64748B]">
                 <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Meeting link is generated privately once the teacher accepts.</span>
+                <span>The teacher adds a private meeting link when accepting.</span>
               </div>
               <button
                 type="submit"

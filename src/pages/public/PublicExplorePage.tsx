@@ -1,3 +1,4 @@
+import { DemoLessonLink, hasDemoLesson } from '../../components/ui/DemoLessonLink';
 import { ExploreSkillCatalog } from '../../components/ui/ExploreSkillCatalog';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Search, Star } from 'lucide-react';
@@ -74,7 +75,7 @@ export const PublicExplorePage: React.FC = () => {
               Browse community skills
             </h1>
             <p className="text-sm text-[#42546B] mt-1">
-              Public preview of verified mentors. Sign in to view full schedules and request sessions.
+              Preview campus mentors or open a self-guided demo lesson. Sign in to request a session with a real mentor.
             </p>
           </div>
           <div className="w-full md:w-64">
@@ -231,6 +232,12 @@ export const PublicExplorePage: React.FC = () => {
                   </div>
                 </div>
 
+                {hasDemoLesson(t.userId) && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs text-[#42546B]">Demo · Self-guided</span>
+                    <DemoLessonLink userId={t.userId} />
+                  </div>
+                )}
                 <div className="pt-3 border-t border-[#E2DFD7] flex items-center justify-between gap-3">
                   <span className="text-xs text-[#64748B] truncate">
                     {t.languages.join(', ')}
@@ -277,6 +284,9 @@ export const PublicExplorePage: React.FC = () => {
                 ))}
               </ul>
             </div>
+            {hasDemoLesson(limitedTeacher.userId) ? (
+              <DemoLessonLink userId={limitedTeacher.userId} />
+            ) : (
             <div className="pt-2 border-t border-[#E2DFD7] flex items-center justify-between gap-3">
               <p className="text-xs text-[#64748B]">
                 Sign in as a verified community member to book or message.
@@ -297,6 +307,7 @@ export const PublicExplorePage: React.FC = () => {
                 {session.authenticated ? 'Open full profile' : 'Sign up to book'}
               </button>
             </div>
+            )}
           </div>
         )}
       </ModalDialog>

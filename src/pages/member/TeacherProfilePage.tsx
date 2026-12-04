@@ -1,3 +1,4 @@
+import { DemoLessonLink, hasDemoLesson } from '../../components/ui/DemoLessonLink';
 import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
@@ -162,7 +163,8 @@ export const TeacherProfilePage: React.FC<{ tenantSlug: string; userId: string }
 
               {!isOwnProfile && (
                 <div className="flex flex-col sm:flex-row md:flex-col gap-2 shrink-0">
-                  {!profile.isBlockedByViewer && profile.offeredSkills.length > 0 && (
+                  {hasDemoLesson(profile.userId) && <DemoLessonLink userId={profile.userId} />}
+                  {!hasDemoLesson(profile.userId) && !profile.isBlockedByViewer && profile.offeredSkills.length > 0 && (
                     <button
                       type="button"
                       onClick={() =>
@@ -227,7 +229,7 @@ export const TeacherProfilePage: React.FC<{ tenantSlug: string; userId: string }
                             <p className="text-xs text-[#64748B]">{sk.experienceNote}</p>
                           )}
                         </div>
-                        {!isOwnProfile && !profile.isBlockedByViewer && (
+                        {!hasDemoLesson(profile.userId) && !isOwnProfile && !profile.isBlockedByViewer && (
                           <button
                             type="button"
                             onClick={() =>

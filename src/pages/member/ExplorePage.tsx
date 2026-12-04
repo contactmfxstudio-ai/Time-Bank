@@ -1,3 +1,4 @@
+import { DemoLessonLink, hasDemoLesson } from '../../components/ui/DemoLessonLink';
 import { ExploreSkillCatalog } from '../../components/ui/ExploreSkillCatalog';
 import React, { useEffect, useState } from 'react';
 import { Calendar, ChevronLeft, ChevronRight, Clock3, Search, Star, X } from 'lucide-react';
@@ -325,6 +326,7 @@ export const ExplorePage: React.FC<{ tenantSlug: string }> = ({ tenantSlug }) =>
                       >
                         Profile
                       </button>
+                      {hasDemoLesson(teacher.userId) ? <DemoLessonLink userId={teacher.userId} /> : (
                       <button
                         type="button"
                         onClick={() =>
@@ -338,6 +340,7 @@ export const ExplorePage: React.FC<{ tenantSlug: string }> = ({ tenantSlug }) =>
                       >
                         Book
                       </button>
+                      )}
                     </div>
                   </div>
                 </article>

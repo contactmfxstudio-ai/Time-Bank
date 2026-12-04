@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "VITE_API_ADAPTER=real npm run build",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://timebank-api.onrender.com/api/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

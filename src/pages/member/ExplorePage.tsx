@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Calendar, ChevronLeft, ChevronRight, Compass, Search, Star, X } from 'lucide-react';
+import { Calendar, ChevronLeft, ChevronRight, Clock3, Search, Star, X } from 'lucide-react';
 import { ExploreQuery, ExploreResult } from '../../api/client';
 import { AppShell } from '../../components/layout/AppShell';
 import { Avatar } from '../../components/ui/Avatar';
+import { SkillDiscoveryScene } from '../../components/ui/SkillDiscoveryScene';
 import { EmptyState, ErrorBanner, LoadingSkeleton } from '../../components/ui/StateViews';
 import { useApp } from '../../context/AppContext';
 import { SkillLevel, WeeklyAvailabilitySlot } from '../../types/domain';
@@ -73,14 +74,13 @@ export const ExplorePage: React.FC<{ tenantSlug: string }> = ({ tenantSlug }) =>
   return (
     <AppShell tenantSlug={tenantSlug} activeNav="explore" pageTitle="Explore Skills">
       <div className="space-y-5">
-        <section className="tb-explore-hero">
-          <div>
-            <h2>Find your <span>next skill.</span></h2>
-            <p>Find someone in your community to learn from. One hour of learning costs one Time Credit.</p>
+        <section className="tb-explore-hero" aria-labelledby="explore-hero-title">
+          <div className="tb-explore-copy">
+            <h2 id="explore-hero-title">Find your <span>next skill.</span></h2>
+            <p>Find a skill you want to learn and book time with someone in your community.</p>
+            <span className="tb-explore-rate"><Clock3 size={16} aria-hidden="true" /> 1 hour = 1 Time Credit</span>
           </div>
-          <div className="tb-explore-art" aria-hidden="true">
-            <Compass strokeWidth={1.45} />
-          </div>
+          <SkillDiscoveryScene />
         </section>
         {/* Search & Filters Card */}
         <section className="tb-explore-panel p-4 sm:p-5 space-y-4">
@@ -257,7 +257,7 @@ export const ExplorePage: React.FC<{ tenantSlug: string }> = ({ tenantSlug }) =>
                 Showing <span className="font-mono font-semibold text-[#0F2137]">{result.items.length}</span> of{' '}
                 <span className="font-mono font-semibold text-[#0F2137]">{result.total}</span> available teachers
               </span>
-              <span>1 hour = 1.00 Time Credit across all skills</span>
+
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

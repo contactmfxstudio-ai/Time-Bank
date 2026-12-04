@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Clock3, Menu, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 export const PublicHeader: React.FC = () => {
@@ -12,7 +12,7 @@ export const PublicHeader: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-30 bg-white border-b border-[#E2DFD7]">
+    <header className="tb-public-header sticky top-0 z-30 border-b">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
@@ -21,9 +21,9 @@ export const PublicHeader: React.FC = () => {
             e.preventDefault();
             go('/');
           }}
-          className="font-display text-lg font-bold tracking-tight text-[#0F2137] whitespace-nowrap shrink-0"
+          className="tb-brand text-lg shrink-0"
         >
-          TimeBank
+          <Clock3 size={17} aria-hidden="true" />TimeBank
         </a>
 
         {/* Zone 2: 4 concise single-line navigation links */}
@@ -87,7 +87,7 @@ export const PublicHeader: React.FC = () => {
                     : `/t/${session.activeTenantSlug ?? 'fergusson-campus'}/dashboard`
                 )
               }
-              className="px-4 py-2 rounded-md bg-[#0D6E6E] text-white text-sm font-medium hover:bg-[#095656] transition-colors whitespace-nowrap shrink-0"
+              className="tb-header-action px-4 py-2 text-white text-sm font-medium transition-colors whitespace-nowrap shrink-0"
             >
               Open workspace
             </button>
@@ -95,7 +95,7 @@ export const PublicHeader: React.FC = () => {
             <button
               type="button"
               onClick={() => go('/register')}
-              className="px-4 py-2 rounded-md bg-[#0D6E6E] text-white text-sm font-medium hover:bg-[#095656] transition-colors whitespace-nowrap shrink-0"
+              className="tb-header-action px-4 py-2 text-white text-sm font-medium transition-colors whitespace-nowrap shrink-0"
             >
               Sign up
             </button>

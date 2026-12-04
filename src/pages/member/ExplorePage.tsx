@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Calendar, ChevronLeft, ChevronRight, Search, Star, X } from 'lucide-react';
+import { Calendar, ChevronLeft, ChevronRight, Compass, Search, Star, X } from 'lucide-react';
 import { ExploreQuery, ExploreResult } from '../../api/client';
 import { AppShell } from '../../components/layout/AppShell';
 import { Avatar } from '../../components/ui/Avatar';
@@ -73,8 +73,17 @@ export const ExplorePage: React.FC<{ tenantSlug: string }> = ({ tenantSlug }) =>
   return (
     <AppShell tenantSlug={tenantSlug} activeNav="explore" pageTitle="Explore Skills">
       <div className="space-y-5">
+        <section className="tb-explore-hero">
+          <div>
+            <h2>Find your <span>next skill.</span></h2>
+            <p>Find someone in your community to learn from. One hour of learning costs one Time Credit.</p>
+          </div>
+          <div className="tb-explore-art" aria-hidden="true">
+            <Compass strokeWidth={1.45} />
+          </div>
+        </section>
         {/* Search & Filters Card */}
-        <section className="bg-white border border-[#E2DFD7] rounded-lg p-4 sm:p-5 space-y-4">
+        <section className="tb-explore-panel p-4 sm:p-5 space-y-4">
           <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row gap-2.5">
             <div className="relative flex-1">
               <Search
@@ -95,7 +104,7 @@ export const ExplorePage: React.FC<{ tenantSlug: string }> = ({ tenantSlug }) =>
             </div>
             <button
               type="submit"
-              className="px-4 py-2 rounded-md bg-[#0D6E6E] text-white text-sm font-medium hover:bg-[#095656] whitespace-nowrap"
+              className="tb-explore-primary px-4 py-2 text-sm font-medium whitespace-nowrap"
             >
               Search
             </button>
@@ -255,7 +264,7 @@ export const ExplorePage: React.FC<{ tenantSlug: string }> = ({ tenantSlug }) =>
               {result.items.map((teacher) => (
                 <article
                   key={teacher.userId}
-                  className="bg-white border border-[#E2DFD7] rounded-lg p-5 flex flex-col justify-between gap-4 hover:border-[#C5C0B4] transition-colors"
+                  className="tb-mentor-card p-5 flex flex-col justify-between gap-4"
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-3">
@@ -285,7 +294,7 @@ export const ExplorePage: React.FC<{ tenantSlug: string }> = ({ tenantSlug }) =>
                       </div>
                     </div>
 
-                    <div className="bg-[#F9F8F5] border border-[#E2DFD7] rounded-md p-3 space-y-1">
+                    <div className="tb-mentor-skill border p-3 space-y-1">
                       <p className="text-sm font-semibold text-[#0F2137]">
                         {teacher.primarySkillName}
                       </p>
@@ -322,7 +331,7 @@ export const ExplorePage: React.FC<{ tenantSlug: string }> = ({ tenantSlug }) =>
                             )}`
                           )
                         }
-                        className="px-3 py-1.5 rounded-md bg-[#0D6E6E] text-white text-xs font-medium hover:bg-[#095656]"
+                        className="tb-explore-primary px-3 py-1.5 text-xs font-medium"
                       >
                         Book
                       </button>

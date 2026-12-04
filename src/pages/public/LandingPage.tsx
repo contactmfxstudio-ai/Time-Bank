@@ -1,16 +1,66 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, CheckCircle2, Lock, ShieldCheck, Users } from 'lucide-react';
+import { ArrowRight, BookOpen, Clock3, Lock, ShieldCheck, Users, Wallet } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { PublicHeader } from '../../components/layout/PublicHeader';
-import { HERO_IMAGE_URL, AVATAR_RAHUL } from '../../api/seedData';
-import { Avatar } from '../../components/ui/Avatar';
+import { HERO_IMAGE_URL } from '../../api/seedData';
+
+const steps = [
+  {
+    icon: Users,
+    title: 'Join your community',
+    description: 'Verify your email to receive 2 starter credits. Add the skills you can teach and when you’re available.',
+  },
+  {
+    icon: BookOpen,
+    title: 'Book time with a peer',
+    description: 'Request a 30–120 minute session. Credits are held while your teacher confirms the booking and adds a meeting link.',
+  },
+  {
+    icon: Wallet,
+    title: 'Confirm and earn',
+    description: 'After the session, both members confirm it. The held credits move to the teacher’s wallet, ready to spend on another skill.',
+  },
+];
+
+const safeguards = [
+  {
+    icon: Lock,
+    title: 'Community wallets',
+    description: 'Spend credits in the community where you earned them. Every transfer appears in your ledger.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Clear cancellation rules',
+    description: 'Cancel free at least 24 hours before a session. Late learner cancellations split the held credits equally. Disputes freeze the hold for review.',
+  },
+  {
+    icon: Users,
+    title: 'Private booking details',
+    description: 'Email addresses stay off public profiles. Private meeting links stay with the booking participants.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'How does the 1 hour = 1 credit rule work?',
+    a: 'Every skill on TimeBank is valued equally by time. Teaching a 60-minute session earns 1.00 Time Credit. A 30-minute session earns 0.50 credits. Credits stay in the community where they were earned.',
+  },
+  {
+    q: 'Can I book a session before I teach one?',
+    a: 'Yes. New members receive a one-time bonus of 2.00 Time Credits after verifying their email. That covers two 60-minute sessions.',
+  },
+  {
+    q: 'What happens if someone misses a session?',
+    a: 'Credits are held when a request is sent. Both participants confirm completion after the session ends. If there’s a no-show or another issue, report it within the applicable window for moderator review.',
+  },
+];
 
 export const LandingPage: React.FC = () => {
   const { api, session, navigate } = useApp();
   const [categories, setCategories] = useState<
     Array<{ id: string; name: string; activeSkillCount: number; teacherCount: number }>
   >([]);
-  const [openFaq, setOpenFaq] = useState<number>(0);
+  const [openFaq, setOpenFaq] = useState(0);
 
   useEffect(() => {
     void api
@@ -19,294 +69,159 @@ export const LandingPage: React.FC = () => {
       .catch(() => setCategories([]));
   }, [api]);
 
-  const faqs = [
-    {
-      q: 'How does the 1 hour = 1 credit rule work?',
-      a: 'Every skill on TimeBank is valued equally by time. Teaching a 60-minute session earns 1.00 Time Credit; a 30-minute session earns 0.50 credits. Credits are scoped strictly to the campus or community where they were earned.',
-    },
-    {
-      q: 'How do new members start if they have not taught yet?',
-      a: 'New verified members receive a one-time 2.00 Time Credit starter bonus upon completing email verification, enough for two 60-minute learning sessions.',
-    },
-    {
-      q: 'What protects learners and teachers from no-shows?',
-      a: 'Credits are held in escrow when a request is sent. Both parties confirm completion after the scheduled session end time, and either party can report a no-show or issue within 48 hours for moderator review.',
-    },
-  ];
+  const openTimeBank = () =>
+    navigate(session.authenticated ? `/t/${session.activeTenantSlug ?? 'fergusson-campus'}/dashboard` : '/register');
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9F8F5] text-[#0F2137]">
+    <div className="tb-landing min-h-screen flex flex-col">
       <PublicHeader />
-
       <main className="flex-1">
-        {/* Hero */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-            <div className="lg:col-span-6 flex flex-col justify-center gap-6">
-              <p className="text-sm font-medium text-[#0D6E6E]">
-                Non-commercial skill exchange · Verified communities
+        <section className="tb-hero">
+          <div className="tb-wrap tb-hero-grid">
+            <div className="tb-hero-copy">
+              <p className="tb-eyebrow">The campus skill exchange</p>
+              <h1>Give an hour.<br /><span>Learn a skill.</span></h1>
+              <p className="tb-lead">
+                Teach what you know, earn Time Credits, and spend them learning from people in your community.
               </p>
-
-              <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#0F2137] text-balance leading-[1.12]">
-                Share an hour. Earn 1 credit. Learn from peers.
-              </h1>
-
-              <p className="text-base sm:text-lg text-[#42546B] leading-relaxed max-w-xl">
-                TimeBank turns practical skills into a trusted community ledger. Teach Python, video editing, or spoken English for an hour and spend that credit to learn anything else in your community.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() =>
-                    navigate(
-                      session.authenticated
-                        ? `/t/${session.activeTenantSlug ?? 'fergusson-campus'}/dashboard`
-                        : '/register'
-                    )
-                  }
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#0D6E6E] text-white text-sm font-medium hover:bg-[#095656] transition-colors whitespace-nowrap"
-                >
-                  <span>{session.authenticated ? 'Open your workspace' : 'Join with 2 starter credits'}</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <div className="tb-actions">
+                <button type="button" className="tb-cta tb-cta-primary" onClick={openTimeBank}>
+                  {session.authenticated ? 'Open your workspace' : 'Join with 2 starter credits'}
+                  <ArrowRight size={19} aria-hidden="true" />
                 </button>
-                <button
-                  type="button"
-                  onClick={() => navigate('/browse')}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-[#C5C0B4] bg-white text-[#0F2137] text-sm font-medium hover:bg-[#F2F0EB] transition-colors whitespace-nowrap"
-                >
+                <button type="button" className="tb-cta tb-cta-secondary" onClick={() => navigate('/browse')}>
                   Browse skills
                 </button>
                 {!session.authenticated && (
-                  <button
-                    type="button"
-                    onClick={() => navigate('/login')}
-                    className="px-3 py-2 text-sm font-medium text-[#0D6E6E] hover:underline whitespace-nowrap"
-                  >
+                  <button type="button" className="tb-hero-signin" onClick={() => navigate('/login')}>
                     Sign in
                   </button>
                 )}
               </div>
-
-              <div className="pt-5 border-t border-[#E2DFD7] grid grid-cols-3 gap-4">
-                <div>
-                  <p className="font-mono text-lg font-semibold text-[#0F2137] tabular-nums">1 hr = 1.00 cr</p>
-                  <p className="text-xs text-[#64748B]">Equal time valuation</p>
-                </div>
-                <div>
-                  <p className="font-mono text-lg font-semibold text-[#0F2137] tabular-nums">30–120 min</p>
-                  <p className="text-xs text-[#64748B]">Live 1:1 sessions</p>
-                </div>
-                <div>
-                  <p className="font-mono text-lg font-semibold text-[#0F2137] tabular-nums">Escrow</p>
-                  <p className="text-xs text-[#64748B]">Dual confirmation</p>
-                </div>
-              </div>
             </div>
 
-            <div className="lg:col-span-6 flex flex-col">
-              <div className="bg-white border border-[#E2DFD7] rounded-lg p-3 flex flex-col h-full justify-between">
+            <div className="tb-scene">
+              <div className="tb-orbit" aria-hidden="true" />
+              <figure className="tb-photo-card">
                 <img
                   src={HERO_IMAGE_URL}
-                  alt="Two students collaborating over a laptop and notebook at a bright study table"
+                  alt="Students sharing a skill over a laptop at a study table"
                   referrerPolicy="no-referrer"
-                  className="w-full h-64 sm:h-80 lg:h-full max-h-[380px] object-cover rounded"
+                  fetchPriority="high"
                 />
-                <div className="pt-3 px-1 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <Avatar name="Rahul Sharma" src={AVATAR_RAHUL} size="md" />
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-[#0F2137] truncate">
-                        Rahul teaches Python Basics &amp; Loops
-                      </p>
-                      <p className="text-xs text-[#64748B] truncate">
-                        Fergusson Campus · Earns 1.00 cr/hr · Spends on Spoken English
-                      </p>
-                    </div>
-                  </div>
-                  <span className="font-mono text-xs font-semibold text-[#0D6E6E] tabular-nums whitespace-nowrap">
-                    1.00 cr / hr
-                  </span>
+                <figcaption>
+                  <BookOpen size={19} aria-hidden="true" />
+                  <span>Peer learning</span>
+                </figcaption>
+              </figure>
+              <div className="tb-coin" aria-hidden="true">
+                <div className="tb-coin-face">
+                  <Clock3 />
+                  <strong>1</strong>
+                  <span>TIME CREDIT</span>
                 </div>
+              </div>
+              <div className="tb-scene-rate">
+                <span><Clock3 size={15} aria-hidden="true" /> 60 minutes</span>
+                <ArrowRight size={15} aria-hidden="true" />
+                <span>1 credit</span>
               </div>
             </div>
           </div>
         </section>
 
-        {/* How It Works */}
-        <section id="how-it-works" className="bg-[#F2F0EB] border-y border-[#E2DFD7] py-12 lg:py-16">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
-            <div className="max-w-2xl">
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0F2137]">
-                How TimeBank works
-              </h2>
-              <p className="text-base text-[#42546B] mt-2">
-                Credits flow across your entire community ledger—you never have to trade 1-for-1 with the same person.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <article className="bg-white border border-[#E2DFD7] rounded-lg p-6 space-y-3">
-                <p className="font-mono text-xs font-semibold text-[#0D6E6E]">01. Join &amp; verify</p>
-                <h3 className="font-display text-lg font-semibold text-[#0F2137]">
-                  Claim your 2 starter credits
-                </h3>
-                <p className="text-sm text-[#42546B] leading-relaxed">
-                  Register with your email, confirm age 18+ and community guidelines, and receive 2.00 Time Credits once verified. List skills you can teach and your weekly availability.
-                </p>
-              </article>
-
-              <article className="bg-white border border-[#E2DFD7] rounded-lg p-6 space-y-3">
-                <p className="font-mono text-xs font-semibold text-[#0D6E6E]">02. Request &amp; escrow</p>
-                <h3 className="font-display text-lg font-semibold text-[#0F2137]">
-                  Book a 30–120 min session
-                </h3>
-                <p className="text-sm text-[#42546B] leading-relaxed">
-                  Credits move from Available to Held in escrow when you submit a request. Once the teacher accepts with an HTTPS meeting link, your session is scheduled.
-                </p>
-              </article>
-
-              <article className="bg-white border border-[#E2DFD7] rounded-lg p-6 space-y-3">
-                <p className="font-mono text-xs font-semibold text-[#0D6E6E]">03. Confirm &amp; settle</p>
-                <h3 className="font-display text-lg font-semibold text-[#0F2137]">
-                  Dual confirmation releases credits
-                </h3>
-                <p className="text-sm text-[#42546B] leading-relaxed">
-                  After the session ends, teacher confirms delivery and learner confirms receipt. Held credits settle once into the teacher’s wallet and both parties can leave ratings.
-                </p>
-              </article>
-            </div>
+        <section id="how-it-works" className="tb-wrap tb-section">
+          <div className="tb-section-heading">
+            <h2>How TimeBank works</h2>
+            <p>Earn time credits with one person and spend them with another.</p>
           </div>
-        </section>
-
-        {/* Browse Categories */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-16 space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0F2137]">
-                Active skill categories
-              </h2>
-              <p className="text-base text-[#42546B] mt-1">
-                Explore live peer mentoring across Fergusson Campus and other communities.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => navigate('/browse')}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0D6E6E] hover:underline whitespace-nowrap"
-            >
-              <span>Browse all categories</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => navigate(`/browse?category=${encodeURIComponent(cat.name)}`)}
-                className="text-left bg-white border border-[#E2DFD7] hover:border-[#0D6E6E] rounded-lg p-5 transition-colors flex flex-col justify-between gap-3"
-              >
-                <div>
-                  <h3 className="font-display text-base font-semibold text-[#0F2137]">{cat.name}</h3>
-                  <p className="text-xs text-[#64748B] mt-1">
-                    {cat.activeSkillCount} active skills · {cat.teacherCount} available mentor
-                    {cat.teacherCount === 1 ? '' : 's'}
-                  </p>
-                </div>
-                <span className="text-xs font-medium text-[#0D6E6E]">View mentors →</span>
-              </button>
+          <div className="tb-step-grid">
+            {steps.map(({ icon: Icon, title, description }) => (
+              <article key={title} className="tb-step">
+                <span className="tb-step-icon"><Icon size={26} aria-hidden="true" /></span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
             ))}
           </div>
         </section>
 
-        {/* Trust & Safeguards */}
-        <section className="bg-[#F2F0EB] border-y border-[#E2DFD7] py-12">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="flex items-start gap-3">
-              <Lock className="w-5 h-5 text-[#0D6E6E] shrink-0 mt-0.5" aria-hidden="true" />
-              <div>
-                <h3 className="text-sm font-semibold text-[#0F2137]">Tenant-isolated wallets</h3>
-                <p className="text-xs text-[#42546B] mt-1">
-                  Credits belong strictly to the community where they were earned and are backed by an immutable ledger.
-                </p>
-              </div>
+        <section className="tb-wrap tb-section tb-skill-section">
+          <div className="tb-section-heading tb-section-row">
+            <div>
+              <h2>Explore skill categories</h2>
+              <p>Find someone in your community who can teach you something new.</p>
             </div>
-            <div className="flex items-start gap-3">
-              <ShieldCheck className="w-5 h-5 text-[#0D6E6E] shrink-0 mt-0.5" aria-hidden="true" />
-              <div>
-                <h3 className="text-sm font-semibold text-[#0F2137]">Clear cancellation &amp; dispute rules</h3>
-                <p className="text-xs text-[#42546B] mt-1">
-                  Free cancellation up to 24 hours before start; late cancellations split 50/50. Disputes freeze escrow until moderated.
-                </p>
-              </div>
+            <button type="button" className="tb-text-link" onClick={() => navigate('/browse')}>
+              Browse all categories <ArrowRight size={17} aria-hidden="true" />
+            </button>
+          </div>
+
+          {categories.length > 0 ? (
+            <div className="tb-category-grid">
+              {categories.map((category) => (
+                <button
+                  key={category.id}
+                  type="button"
+                  className="tb-category"
+                  onClick={() => navigate(`/browse?category=${encodeURIComponent(category.name)}`)}
+                >
+                  <span>
+                    <strong>{category.name}</strong>
+                    <small>
+                      {category.activeSkillCount} active skills · {category.teacherCount} available{' '}
+                      {category.teacherCount === 1 ? 'mentor' : 'mentors'}
+                    </small>
+                  </span>
+                  <ArrowRight size={19} aria-hidden="true" />
+                </button>
+              ))}
             </div>
-            <div className="flex items-start gap-3">
-              <Users className="w-5 h-5 text-[#0D6E6E] shrink-0 mt-0.5" aria-hidden="true" />
-              <div>
-                <h3 className="text-sm font-semibold text-[#0F2137]">Privacy-preserving profiles</h3>
-                <p className="text-xs text-[#42546B] mt-1">
-                  Email addresses are never exposed on public profiles. External HTTPS meeting links stay restricted to participants.
-                </p>
-              </div>
-            </div>
+          ) : null}
+        </section>
+
+        <section className="tb-trust" aria-label="Community safeguards">
+          <div className="tb-wrap tb-step-grid">
+            {safeguards.map(({ icon: Icon, title, description }) => (
+              <article key={title}>
+                <Icon size={23} aria-hidden="true" />
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
           </div>
         </section>
 
-        {/* FAQ */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 py-12 lg:py-16 space-y-6">
-          <h2 className="font-display text-2xl font-bold text-[#0F2137] text-center">
-            Frequently asked questions
-          </h2>
-          <div className="space-y-3">
-            {faqs.map((item, idx) => {
-              const isOpen = openFaq === idx;
+        <section className="tb-wrap tb-section tb-faq">
+          <h2>Frequently asked questions</h2>
+          <div>
+            {faqs.map(({ q, a }, index) => {
+              const expanded = openFaq === index;
               return (
-                <div key={item.q} className="bg-white border border-[#E2DFD7] rounded-lg">
+                <div className="tb-faq-item" key={q}>
                   <button
                     type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                    className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left text-sm font-semibold text-[#0F2137]"
+                    aria-expanded={expanded}
+                    aria-controls={`landing-faq-${index}`}
+                    onClick={() => setOpenFaq(expanded ? -1 : index)}
                   >
-                    <span>{item.q}</span>
-                    <span className="font-mono text-[#64748B]">{isOpen ? '−' : '+'}</span>
+                    {q}<span aria-hidden="true">{expanded ? '−' : '+'}</span>
                   </button>
-                  {isOpen && (
-                    <div className="px-5 pb-4 text-sm text-[#42546B] leading-relaxed border-t border-[#E2DFD7]/60 pt-3">
-                      {item.a}
-                    </div>
-                  )}
+                  <div id={`landing-faq-${index}`} hidden={!expanded}><p>{a}</p></div>
                 </div>
               );
             })}
           </div>
         </section>
       </main>
-
-      <footer className="bg-white border-t border-[#E2DFD7] py-8">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#64748B]">
-          <div>
-            <span className="font-display font-bold text-[#0F2137] text-sm">TimeBank</span>
-            <span className="mx-2">·</span>
-            <span>Non-commercial skill exchange (1 hour = 1.00 Time Credit)</span>
-          </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <button type="button" onClick={() => navigate('/browse')} className="hover:text-[#0F2137]">
-              Browse skills
-            </button>
-            <button type="button" onClick={() => navigate('/help')} className="hover:text-[#0F2137]">
-              Terms &amp; Privacy
-            </button>
-            <button type="button" onClick={() => navigate('/login')} className="hover:text-[#0F2137]">
-              Sign in
-            </button>
-            <span className="inline-flex items-center gap-1 text-[#0D6E6E]">
-              <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Phase 1 MVP</span>
-            </span>
-          </div>
+      <footer className="tb-footer">
+        <div className="tb-wrap">
+          <span className="tb-brand"><Clock3 size={20} aria-hidden="true" />TimeBank</span>
+          <nav aria-label="Footer navigation">
+            <button type="button" onClick={() => navigate('/browse')}>Browse skills</button>
+            <button type="button" onClick={() => navigate('/help')}>Terms &amp; Privacy</button>
+            <button type="button" onClick={() => navigate('/login')}>Sign in</button>
+          </nav>
         </div>
       </footer>
     </div>

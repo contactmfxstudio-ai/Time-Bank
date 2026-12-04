@@ -3,6 +3,7 @@ import {
   Bell,
   Building2,
   CalendarDays,
+  Clock3,
   Compass,
   HelpCircle,
   Home,
@@ -215,9 +216,9 @@ export const AppShell: React.FC<AppShellProps> = ({
   );
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row bg-[#F9F8F5] text-[#0F2137]">
+    <div className="tb-workspace min-h-screen flex flex-col md:flex-row text-[#0F2137]">
       {/* Desktop Left Sidebar */}
-      <aside className="hidden md:flex md:flex-col md:w-60 md:shrink-0 bg-white border-r border-[#E2DFD7] p-4 justify-between min-h-screen sticky top-0 h-screen">
+      <aside className="tb-workspace-sidebar hidden md:flex md:flex-col md:w-60 md:shrink-0 border-r p-4 justify-between min-h-screen sticky top-0 h-screen">
         <div className="space-y-6 overflow-y-auto">
           <div className="flex items-center justify-between px-1">
             <a
@@ -226,9 +227,9 @@ export const AppShell: React.FC<AppShellProps> = ({
                 e.preventDefault();
                 go('/');
               }}
-              className="font-display text-lg font-bold tracking-tight text-[#0F2137]"
+              className="tb-brand text-lg"
             >
-              TimeBank
+              <Clock3 size={16} aria-hidden="true" />TimeBank
             </a>
             {adapterMode === 'mock' && (
               <span className="text-[11px] font-mono text-[#92400E] bg-[#FEF3C7] px-1.5 py-0.5 rounded border border-[#FDE68A]">
@@ -349,7 +350,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           <div className="relative z-10 w-72 max-w-[85vw] bg-white h-full border-r border-[#E2DFD7] p-4 flex flex-col justify-between overflow-y-auto">
             <div className="space-y-5">
               <div className="flex items-center justify-between">
-                <span className="font-display text-lg font-bold text-[#0F2137]">TimeBank</span>
+                <span className="tb-brand text-lg"><Clock3 size={16} aria-hidden="true" />TimeBank</span>
                 <button
                   type="button"
                   onClick={() => setMobileDrawerOpen(false)}

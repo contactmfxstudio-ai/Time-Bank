@@ -11,7 +11,7 @@ import { MemberProfileModel } from '../members/member.models.ts';
 import { recordAuditLog } from '../moderation/audit.models.ts';
 import { TenantMembershipModel, TenantModel, toMembershipDto } from '../tenants/tenant.models.ts';
 import { LedgerTransactionModel, WalletModel } from '../wallet/wallet.models.ts';
-import { AuthSessionModel, toPublicUserIdentity, UserModel } from './auth.models.ts';
+import { AuthSessionModel, canUsePasswordSession, toPublicUserIdentity, UserModel } from './auth.models.ts';
 import { AuthTokenModel, dispatchEmail } from './token.models.ts';
 import type { SessionState } from '../../../../src/types/domain.ts';
 
@@ -149,16 +149,16 @@ export async function loginWithPassword(
     });
   }
 
-  if (!user.emailVerified) {
+  const membershipDocs = await TenantMembershipModel.find({ userId: user.id }).lean();
+  const memberships = membershipDocs.map(toMembershipDto);
+
+  if (!canUsePasswordSession(user, memberships, config.nodeEnv === 'production')) {
     throw new AppError({
       status: 403,
       code: 'FORBIDDEN',
       message: 'Please verify your email address before signing in. You can resend the verification link below.',
     });
   }
-
-  const membershipDocs = await TenantMembershipModel.find({ userId: user.id }).lean();
-  const memberships = membershipDocs.map(toMembershipDto);
 
   if (
     user.platformRole !== 'platform_operator' &&
@@ -394,7 +394,7 @@ export const resetPasswordSchema = z
 export async function registerMember(
   config: AppConfig,
   rawBody: unknown
-): Promise<{ message: string }> {
+): Promise<{ message: string; directSignIn?: boolean }> {
   const input = registerSchema.parse(rawBody);
   const normalizedEmail = input.email.toLowerCase();
 
@@ -419,6 +419,7 @@ export async function registerMember(
   const userId = `usr-${crypto.randomUUID()}`;
   const passwordHash = await hashPassword(input.password);
   const nowIso = new Date().toISOString();
+  const directSignIn = config.nodeEnv === 'production';
   const rawToken = `verify_${crypto.randomBytes(24).toString('base64url')}`;
   const tokenHash = sha256Hex(rawToken);
   const expiresAt = new Date(Date.now() + 24 * 3600 * 1000);
@@ -494,6 +495,7 @@ export async function registerMember(
         { session: dbSession }
       );
 
+      if (directSignIn) return;
       await AuthTokenModel.create(
         [
           {
@@ -512,7 +514,7 @@ export async function registerMember(
     await dbSession.endSession();
   }
 
-  const verificationSent = await dispatchEmail({
+  const verificationSent = !directSignIn && await dispatchEmail({
     to: normalizedEmail,
     subject: `Verify your TimeBank email for ${tenant.name}`,
     body: `Welcome ${input.name}! Verify your email to activate your membership in ${tenant.name} and claim your one-time ${formatCredits(tenant.signupBonusHundredths)} starter bonus.`,
@@ -530,6 +532,8 @@ export async function registerMember(
     objectType: 'UserIdentity',
     objectId: userId,
   });
+
+  if (directSignIn) return { message: 'Account created. Sign in with your email and password.', directSignIn: true };
 
   return {
     message: verificationSent

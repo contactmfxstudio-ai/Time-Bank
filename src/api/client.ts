@@ -107,7 +107,7 @@ export interface TimeBankApiClient {
   getPublicTeacher(tenantSlug: string, userId: string): Promise<MemberProfile>;
   getSession(): Promise<SessionState>;
   login(email: string, password: string, tenantSlug?: string): Promise<SessionState>;
-  register(payload: RegisterPayload): Promise<{ message: string; simulatedEmail?: SimulatedEmailPreview }>;
+  register(payload: RegisterPayload): Promise<{ message: string; directSignIn?: boolean; simulatedEmail?: SimulatedEmailPreview }>;
   verifyEmail(token: string): Promise<{ message: string; bonusGranted: boolean; tenantName: string }>;
   resendVerification(email: string): Promise<{ message: string; simulatedEmail?: SimulatedEmailPreview }>;
   forgotPassword(email: string): Promise<{ message: string; simulatedEmail?: SimulatedEmailPreview }>;
@@ -391,7 +391,7 @@ export class HttpApiAdapter implements TimeBankApiClient {
     return res;
   }
   register(payload: RegisterPayload) {
-    return this.request<{ message: string }>(API_ENDPOINTS.auth.register, {
+    return this.request<{ message: string; directSignIn?: boolean }>(API_ENDPOINTS.auth.register, {
       method: 'POST',
       body: payload,
     });

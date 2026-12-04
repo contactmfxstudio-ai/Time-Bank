@@ -8,7 +8,7 @@ const steps = [
   {
     icon: Users,
     title: 'Offer a skill as a student',
-    description: 'Join your campus and verify your email. Open Profile, add a skill you can teach, and set your weekly availability so classmates can find you in Explore.',
+    description: 'Join your campus with an email and password. Open Profile, add a skill you can teach, and set your weekly availability so classmates can find you in Explore.',
   },
   {
     icon: BookOpen,
@@ -47,7 +47,7 @@ const faqs = [
   },
   {
     q: 'Can I book a session before I teach one?',
-    a: 'Yes. New members receive a one-time bonus of 2.00 Time Credits after verifying their email. That covers two 60-minute sessions.',
+    a: 'You can book when your wallet has enough credits. You can earn credits by teaching. The one-time starter bonus requires email verification.',
   },
   {
     q: 'What happens if someone misses a session?',
@@ -86,7 +86,7 @@ export const LandingPage: React.FC = () => {
               </p>
               <div className="tb-actions">
                 <button type="button" className="tb-cta tb-cta-primary" onClick={openTimeBank}>
-                  {session.authenticated ? 'Open your workspace' : 'Join with 2 starter credits'}
+                  {session.authenticated ? 'Open your workspace' : 'Join your campus'}
                   <ArrowRight size={19} aria-hidden="true" />
                 </button>
                 <button type="button" className="tb-cta tb-cta-secondary" onClick={() => navigate('/browse')}>

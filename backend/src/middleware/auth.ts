@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
 import type { AppConfig } from '../config/env.ts';
-import { AuthSessionModel, toPublicUserIdentity, UserModel } from '../modules/auth/auth.models.ts';
+import { AuthSessionModel, canUsePasswordSession, toPublicUserIdentity, UserModel } from '../modules/auth/auth.models.ts';
 import { clearSessionCookie } from '../modules/auth/auth.service.ts';
 import { TenantMembershipModel, toMembershipDto } from '../modules/tenants/tenant.models.ts';
 import { SESSION_COOKIE_NAME, sha256Hex } from './csrf.ts';
@@ -38,7 +38,7 @@ export function createOptionalAuthMiddleware(config: AppConfig) {
       }
 
       const user = await UserModel.findOne({ id: session.userId }).lean();
-      if (!user || !user.emailVerified) {
+      if (!user) {
         await AuthSessionModel.deleteOne({ sidHash });
         clearSessionCookie(res, config);
         next();
@@ -47,6 +47,12 @@ export function createOptionalAuthMiddleware(config: AppConfig) {
 
       const membershipDocs = await TenantMembershipModel.find({ userId: user.id }).lean();
       const memberships = membershipDocs.map(toMembershipDto);
+      if (!canUsePasswordSession(user, memberships, config.nodeEnv === 'production')) {
+        await AuthSessionModel.deleteOne({ sidHash });
+        clearSessionCookie(res, config);
+        next();
+        return;
+      }
 
       if (
         user.platformRole !== 'platform_operator' &&

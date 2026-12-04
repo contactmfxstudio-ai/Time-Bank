@@ -80,3 +80,13 @@ export function toPublicUserIdentity(doc: Pick<UserDocument, 'id' | 'name' | 'em
     ...(doc.avatarUrl ? { avatarUrl: doc.avatarUrl } : {}),
   };
 }
+
+export function canUsePasswordSession(
+  user: Pick<UserDocument, 'emailVerified' | 'platformRole'>,
+  memberships: ReadonlyArray<{ role: string }>,
+  directMemberAccess: boolean
+): boolean {
+  return user.emailVerified || (
+    directMemberAccess && user.platformRole === 'user' && memberships.every((membership) => membership.role === 'member')
+  );
+}

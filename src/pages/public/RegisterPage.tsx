@@ -52,6 +52,17 @@ export const RegisterPage: React.FC = () => {
         ageConfirmed,
         termsAccepted,
       });
+      if (res.directSignIn) {
+        try {
+          const next = await api.login(email, password, tenantSlug);
+          await refreshSession();
+          navigate(`/t/${next.activeTenantSlug ?? tenantSlug}/dashboard`);
+        } catch {
+          setGlobalNotice({ type: 'success', text: res.message });
+          navigate('/login');
+        }
+        return;
+      }
       setPendingVerifyEmail(email.trim().toLowerCase());
       setSimEmail(res.simulatedEmail ?? null);
       if (adapterMode === 'real') setResendInfo(res.simulatedEmail ? res.message : 'Verification requested. If you are waiting for a link, check your inbox and spam folder. If nothing arrives, contact TimeBank support.');
@@ -240,7 +251,7 @@ export const RegisterPage: React.FC = () => {
                 disabled={submitting}
                 className="w-full py-2.5 rounded-md bg-[#0D6E6E] text-white text-sm font-medium hover:bg-[#095656] disabled:opacity-60"
               >
-                {submitting ? 'Creating account…' : 'Create account & send verification'}
+                {submitting ? 'Creating account…' : 'Create account'}
               </button>
             </form>
 

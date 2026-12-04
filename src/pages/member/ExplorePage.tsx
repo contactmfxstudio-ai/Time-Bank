@@ -1,3 +1,4 @@
+import { ExploreSkillCatalog } from '../../components/ui/ExploreSkillCatalog';
 import React, { useEffect, useState } from 'react';
 import { Calendar, ChevronLeft, ChevronRight, Clock3, Search, Star, X } from 'lucide-react';
 import { ExploreQuery, ExploreResult } from '../../api/client';
@@ -229,6 +230,8 @@ export const ExplorePage: React.FC<{ tenantSlug: string }> = ({ tenantSlug }) =>
 
         {loading && <LoadingSkeleton rows={4} label="Searching community teachers…" />}
         {!loading && error != null && <ErrorBanner error={error} onRetry={() => void load()} />}
+
+        {!loading && result && result.total === 0 && <ExploreSkillCatalog skills={result.skills} />}
 
         {!loading && result && result.items.length === 0 && (
           <div className="space-y-3">

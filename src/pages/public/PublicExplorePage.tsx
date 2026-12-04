@@ -1,3 +1,4 @@
+import { ExploreSkillCatalog } from '../../components/ui/ExploreSkillCatalog';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Search, Star } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -170,6 +171,8 @@ export const PublicExplorePage: React.FC = () => {
 
         {error != null && <ErrorBanner error={error} onRetry={() => void load()} />}
         {loading && <LoadingSkeleton rows={3} />}
+
+        {!loading && data && data.total === 0 && <ExploreSkillCatalog skills={data.skills} />}
 
         {!loading && data && data.items.length === 0 && (
           <EmptyState

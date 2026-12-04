@@ -9,12 +9,15 @@ npm install
 npm run dev
 ```
 
-Build and lint:
+Build, typecheck, and backend Phase 1 integration tests:
 
 ```bash
-npm run build
 npm run lint
+npm run backend:test
+npm run build
 ```
+
+For full Phase 1 local real-mode backend startup (MongoDB `rs0`, dev seed, Express API on `:4000`, Vite proxy on `:3000`), architecture notes, and API coverage, see [docs/CONTEXT.md](file:///d:/College%20project%20for%20ysm/docs/CONTEXT.md) and [docs/TESTING.md](file:///d:/College%20project%20for%20ysm/docs/TESTING.md).
 
 ## Switching Between Mock Demo & Real Express API
 

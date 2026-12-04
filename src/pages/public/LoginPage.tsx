@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { KeyRound } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { PublicHeader } from '../../components/layout/PublicHeader';
@@ -23,7 +23,13 @@ export const LoginPage: React.FC = () => {
     return idx === -1 ? new URLSearchParams() : new URLSearchParams(currentPath.slice(idx));
   })();
 
-  const initialResetToken = queryParams.get('resetToken') ?? '';
+  const [initialResetToken] = useState(() =>
+    new URLSearchParams(window.location.hash.slice(1)).get('resetToken') ?? queryParams.get('resetToken') ?? ''
+  );
+
+  useEffect(() => {
+    if (initialResetToken) window.history.replaceState(window.history.state, '', window.location.pathname);
+  }, [initialResetToken]);
   const expiredFlag = queryParams.get('expired') === '1';
 
   const [mode, setMode] = useState<'login' | 'forgot' | 'reset'>(initialResetToken ? 'reset' : 'login');

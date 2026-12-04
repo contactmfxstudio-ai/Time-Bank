@@ -8,6 +8,16 @@ import { ErrorBanner } from '../../components/ui/StateViews';
 export const RegisterPage: React.FC = () => {
   const { api, navigate, refreshSession, refreshSimulatedEmails, adapterMode, setGlobalNotice } = useApp();
 
+  const [verificationToken] = useState(() =>
+    new URLSearchParams(window.location.hash.slice(1)).get('verifyToken')
+  );
+
+  useEffect(() => {
+    if (verificationToken) {
+      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+    }
+  }, [verificationToken]);
+
   const [tenants, setTenants] = useState<TenantConfig[]>([]);
   const [tenantSlug, setTenantSlug] = useState('fergusson-campus');
   const [name, setName] = useState('');
@@ -44,6 +54,7 @@ export const RegisterPage: React.FC = () => {
       });
       setPendingVerifyEmail(email.trim().toLowerCase());
       setSimEmail(res.simulatedEmail ?? null);
+      if (adapterMode === 'real') setResendInfo(res.message);
       refreshSimulatedEmails();
     } catch (err) {
       if (err instanceof ApiError && err.details) {
@@ -60,9 +71,9 @@ export const RegisterPage: React.FC = () => {
     setError(null);
     try {
       const res = await api.verifyEmail(token);
-      await refreshSession();
+      const nextSession = await refreshSession();
       setGlobalNotice({ type: 'success', text: res.message });
-      navigate(`/t/${tenantSlug}/dashboard`);
+      navigate(nextSession.activeTenantSlug ? `/t/${nextSession.activeTenantSlug}/dashboard` : '/login');
     } catch (err) {
       setError(err);
     } finally {
@@ -89,7 +100,20 @@ export const RegisterPage: React.FC = () => {
       <PublicHeader />
 
       <main className="flex-1 max-w-lg w-full mx-auto px-4 py-10">
-        {!pendingVerifyEmail ? (
+        {verificationToken ? (
+          <section className="bg-white border border-[#E2DFD7] rounded-lg p-6 space-y-4">
+            <h1 className="font-display text-2xl font-bold text-[#0F2137]">Verify your email</h1>
+            {error != null && <ErrorBanner error={error} />}
+            <button
+              type="button"
+              disabled={submitting}
+              onClick={() => void handleSimulateVerify(verificationToken)}
+              className="rounded-md bg-teal-700 px-4 py-2 font-semibold text-white disabled:opacity-60"
+            >
+              {submitting ? 'Verifying…' : 'Verify email'}
+            </button>
+          </section>
+        ) : !pendingVerifyEmail ? (
           <div className="bg-white border border-[#E2DFD7] rounded-lg p-6 sm:p-8 space-y-6">
             <div>
               <h1 className="font-display text-2xl font-bold text-[#0F2137]">Create your TimeBank account</h1>
